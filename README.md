@@ -26,6 +26,20 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 │   ├── task2/
  </pre>
 
+**Steps**
+- Create a new folder for the project
+</pre>
+mkdir pw-ankit
+cd pw-ankit
+</pre>
+- Initialize Node.js project
+npm init -y
+</pre>
+- Install Playwright (and browsers)
+</pre>
+npm init playwright@latest
+</pre>
+
  ## 🧠 Pull Request (PR) Rules
 
 - Once your task is completed, **create a Pull Request (PR)** to merge into the `maaster` branch.
