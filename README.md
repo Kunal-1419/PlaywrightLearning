@@ -27,7 +27,7 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 
  ## 🧠 Pull Request (PR) Rules
 
-- Once your task is completed, **create a Pull Request (PR)** to merge into the `main` branch.
+- Once your task is completed, **create a Pull Request (PR)** to merge into the `maaster` branch.
 - PR title should clearly mention what you completed.  
   _Example:_ `Added Task 2 solution - Ankit Kumar`
 - Before creating a PR:
