@@ -1,2 +1,55 @@
 # pw_ca_automation
 Repository for coordinating and sharing details about the team’s Playwright Learning Plan discussions and progress.
+
+
+---
+### Learning Plan
+<img width="837" height="532" alt="image" src="https://github.com/user-attachments/assets/9b21bbc8-c31f-483d-adc3-f69d25a27925" />
+
+## 📁 Folder Structure Rules
+
+- Create a **separate folder with your name** (e.g., `ankit-kumar/`, `xyz-sharma/`).
+- Do **all your practice work** inside your own folder only.
+- Do **not modify** or overwrite anyone else’s folder or files.
+
+**Example structure:**
+<pre> 
+/pw_ca_automation
+│
+├── ankit-kumar/
+│   ├── task1/
+│   ├── task2/
+│
+├── xyz-sharma/
+│   ├── task1/
+│   ├── task2/
+ </pre>
+
+ ## 🧠 Pull Request (PR) Rules
+
+- Once your task is completed, **create a Pull Request (PR)** to merge into the `main` branch.
+- PR title should clearly mention what you completed.  
+  _Example:_ `Added Task 2 solution - Ankit Kumar`
+- Before creating a PR:
+  - Ensure your code is clean and tested.
+  - Add comments where needed for better understanding.
+  - Do **not merge directly** without review (if review process is enabled).
+
+## 🌿 Branch Naming Rules
+
+- Always create a **new branch** for your work.
+- Use **clear, consistent naming conventions**:
+  - For new tasks: `feature/<your-name>-<task-name>`  
+    _Example:_ `feature/ankit-task1`
+  - For bug fixes: `fix/<your-name>-<issue>`  
+    _Example:_ `fix/ankit-folder-path`
+  - For documentation updates: `docs/<your-name>-update-readme`
+ 
+ ## ✅ General Guidelines
+
+- Commit frequently with meaningful messages.
+- Follow consistent naming and formatting.
+- Be respectful of others’ workspaces and code.
+
+
+
