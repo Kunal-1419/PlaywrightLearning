@@ -4,7 +4,8 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 
 ---
 ### Learning Plan
-<img width="837" height="532" alt="image" src="https://github.com/user-attachments/assets/9b21bbc8-c31f-483d-adc3-f69d25a27925" />
+<img width="829" height="564" alt="image" src="https://github.com/user-attachments/assets/e8d772a0-6403-4712-b34f-7e47ddbeede2" />
+
 
 ## 📁 Folder Structure Rules
 
