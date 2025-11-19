@@ -17,11 +17,11 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 <pre> 
 /pw_ca_automation
 │
-├── ankit-kumar/
+├── ankit_kumar/
 │   ├── task1/
 │   ├── task2/
 │
-├── xyz-sharma/
+├── xyz_sharma/
 │   ├── task1/
 │   ├── task2/
  </pre>
@@ -29,8 +29,8 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 **Steps**
 - Create a new folder for the project
 </pre>
-mkdir pw-ankit
-cd pw-ankit
+mkdir pw_ankit
+cd pw_ankit
 </pre>
 - Initialize Node.js project
 npm init -y
