@@ -4,6 +4,8 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 
 ---
 ### Learning Plan
+Note: Use TypeScript as language.
+
 <img width="829" height="564" alt="image" src="https://github.com/user-attachments/assets/e8d772a0-6403-4712-b34f-7e47ddbeede2" />
 
 
