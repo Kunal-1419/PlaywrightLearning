@@ -3,6 +3,13 @@ Repository for coordinating and sharing details about the team’s Playwright Le
 
 
 ---
+
+# Rule
+Create a separate branch for your work, commit your changes there, and then raise a Pull Request for review and merging.
+- Note: Do not push any updates directly to the master branch.
+We are unable to enforce branch protection rules on this private repository because GitHub requires a Enterprise plan to apply rulesets to private repositories. Therefore, we must follow this process manually to keep the master branch stable.
+
+
 ### Learning Plan
 Note: Use TypeScript as language.
 
@@ -11,7 +18,7 @@ Note: Use TypeScript as language.
 
 ## 📁 Folder Structure Rules
 
-- Create a **separate folder with your name** (e.g., `ankit-kumar/`, `xyz-sharma/`).
+- Create a **separate folder with your name** (e.g., `ankit_kumar/`, `xyz_sharma/`).
 - Do **all your practice work** inside your own folder only.
 - Do **not modify** or overwrite anyone else’s folder or files.
 
@@ -19,11 +26,11 @@ Note: Use TypeScript as language.
 <pre> 
 /pw_ca_automation
 │
-├── ankit-kumar/
+├── ankit_kumar/
 │   ├── task1/
 │   ├── task2/
 │
-├── xyz-sharma/
+├── xyz_sharma/
 │   ├── task1/
 │   ├── task2/
  </pre>
@@ -31,8 +38,8 @@ Note: Use TypeScript as language.
 **Steps**
 - Create a new folder for the project
 </pre>
-mkdir pw-ankit
-cd pw-ankit
+mkdir pw_ankit
+cd pw_ankit
 </pre>
 - Initialize Node.js project
 npm init -y
@@ -44,7 +51,7 @@ npm init playwright@latest
 
  ## 🧠 Pull Request (PR) Rules
 
-- Once your task is completed, **create a Pull Request (PR)** to merge into the `maaster` branch.
+- Once your task is completed, **create a Pull Request (PR)** to merge into the `master` branch.
 - PR title should clearly mention what you completed.  
   _Example:_ `Added Task 2 solution - Ankit Kumar`
 - Before creating a PR:
@@ -56,11 +63,11 @@ npm init playwright@latest
 
 - Always create a **new branch** for your work.
 - Use **clear, consistent naming conventions**:
-  - For new tasks: `feature/<your-name>-<task-name>`  
-    _Example:_ `feature/ankit-task1`
-  - For bug fixes: `fix/<your-name>-<issue>`  
-    _Example:_ `fix/ankit-folder-path`
-  - For documentation updates: `docs/<your-name>-update-readme`
+  - For new tasks: `feature/<your-name>_<task-name>`  
+    _Example:_ `feature/ankit_task1`
+  - For bug fixes: `fix/<your-name>_<issue>`  
+    _Example:_ `fix/ankit_folder_path`
+  - For documentation updates: `docs/<your_name>update-readme`
  
  ## ✅ General Guidelines
 
