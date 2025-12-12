@@ -32,7 +32,9 @@ test('Home page', async ({ page }) => {
 
   // await page.waitForTimeout(40000);
   // await page.waitForSelector('//span[@class="expand-label"]',{timeout : 20000});
-  await page.click('//span[@class="expand-label"]')
+  // await page.click('//span[@class="expand-label"]')
+
+  await page.locator('.expand-label').click();
 
   // Correct locator
   const totalButton = page.locator("//div[@class='card-body']//input[not(@disabled)]");
@@ -44,7 +46,7 @@ test('Home page', async ({ page }) => {
   console.log("Total buttons: ", TBcount);
   console.log("Total disabled buttons: ", TBDcount);
 
-  const randomNumer = Math.floor(Math.random() * TBcount) + 1;
+  const randomNumer = Math.floor(Math.random()*(Math.floor(Math.random() * TBcount) + 1))+1;
   console.log(randomNumer);
 
   const selectedIndex: number[] = [];
@@ -68,8 +70,11 @@ test('Home page', async ({ page }) => {
   await expect(page.getByText(sectionOne!)).toBeVisible();
   console.log(sectionOne);
   await page.click("//a[@class='btn btn-secondary btn-block review-order-btn lockable-btn']")
+  await page.getByRole('button', { name: 'weiter' }).click();
 
-  await page.waitForTimeout(20000);
+  const BonusPage =  await page.locator('.bonuses-promotions');
+  await expect (BonusPage).toBeVisible();
+  
 })
 
 
