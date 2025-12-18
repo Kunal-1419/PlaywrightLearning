@@ -29,12 +29,16 @@ test('Home page', async ({ page }) => {
 
   await page.click("//a[contains(text(),'Listenbestellschein')]")
 
+  await page.pause();
+
 
   // await page.waitForTimeout(40000);
   // await page.waitForSelector('//span[@class="expand-label"]',{timeout : 20000});
   // await page.click('//span[@class="expand-label"]')
 
-  await page.locator('.expand-label').click();
+  const expandLabel = page.locator('#btn-expand-global').first();
+  await expect(expandLabel).toBeVisible();
+  await expandLabel.click();
 
   // Correct locator
   const totalButton = page.locator("//div[@class='card-body']//input[not(@disabled)]");
@@ -46,7 +50,7 @@ test('Home page', async ({ page }) => {
   console.log("Total buttons: ", TBcount);
   console.log("Total disabled buttons: ", TBDcount);
 
-  const randomNumer = Math.floor(Math.random()*(Math.floor(Math.random() * TBcount) + 1))+1;
+  const randomNumer = Math.floor(Math.random() * (Math.floor(Math.random() * TBcount) + 1)) + 1;
   console.log(randomNumer);
 
   const selectedIndex: number[] = [];
@@ -70,11 +74,57 @@ test('Home page', async ({ page }) => {
   await expect(page.getByText(sectionOne!)).toBeVisible();
   console.log(sectionOne);
   await page.click("//a[@class='btn btn-secondary btn-block review-order-btn lockable-btn']")
-  await page.getByRole('button', { name: 'weiter' }).click();
 
-  const BonusPage =  await page.locator('.bonuses-promotions');
-  await expect (BonusPage).toBeVisible();
-  
+
+  await page.waitForTimeout(10000);
+
+  const WarningPopUp = await page.getByRole('button', { name: 'Ja' })
+
+  if (await WarningPopUp.count() > 0) {
+    await WarningPopUp.click();
+  }
+
+
+
+  const CartPage = await page.locator('.remove-btn-lg.remove-product.clear-bag-btn');
+  await expect(CartPage).toBeVisible();
+
+  await CartPage.click();
+
+
+
+  const clearBag = await page.locator('.cart-clearbag-confirmation-btn.btn-block');
+  await expect(clearBag).toBeVisible();
+
+  await clearBag.click();
+
+
+  await expect(page.locator("//a[@title='Home']//img")).toBeVisible();
+  await page.locator("//a[@title='Home']//img").click();
+
+
+  // await expect(page.locator('.menu-group.text-lg-center')).toBeVisible();
+  await page.goto('https://int-eu01.order.marykayintouch.de/home?lang=de_DE')
+
+
+  const GlobalHeader = page.locator('.form-control.search-field');
+  await GlobalHeader.click();
+  await GlobalHeader.type('10222939', { delay: 150 })
+
+  const ProductSuggetion = await page.locator("//div[@class='col name']//a[contains(text(),'Mary Kay')]")
+  ProductSuggetion.click();
+  await page.getByRole('spinbutton', { name: 'Mary Kay<sup>&reg;</sup>' }).click();
+  await page.getByRole('spinbutton', { name: 'Mary Kay<sup>&reg;</sup>' }).fill('5');
+  await page.getByRole('button', { name: 'Produktdetails' }).click();
+  await page.click("//a[@class='btn btn-secondary btn-block review-order-btn lockable-btn']")
+  await page.waitForTimeout(10000);
+  await page.getByRole('button', { name: 'weiter' }).click()
+  await page.locator("//button[contains(@class,'automation-bonus-continueButton')]").click();
+  await page.locator("//a[@class='btn-add-new']").click();
+  const NewAddressForm = await page.locator(".modal-content.new-address-form");
+  await expect(NewAddressForm).toBeVisible();
+
+
 })
 
 
