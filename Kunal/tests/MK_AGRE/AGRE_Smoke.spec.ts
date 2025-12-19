@@ -63,7 +63,7 @@ test.only('AgreVerificationInNewContextWithURL', async()=>{
     const context1 = await browser.newContext();
     const agreLaunchPage = await context1.newPage();
 
-    const AgreNarUatPage = new AGRE_NAR_UATPages(agreLaunchPage);
+    let AgreNarUatPage = new AGRE_NAR_UATPages(agreLaunchPage);
 
     await AgreNarUatPage.goto(agreLaunchPage, AgreNarUatPage.url);
 
@@ -99,6 +99,8 @@ test.only('AgreVerificationInNewContextWithURL', async()=>{
 
     const tab2 = await context1.newPage();
 
+    AgreNarUatPage = new AGRE_NAR_UATPages(tab2);
+
     //Expecting we open the current url in new tab, it will show verificaiton code and allow input operation
     console.log('Expecting we open the current url in new tab, it will show verificaiton code and allow input operation');
     await AgreNarUatPage.goto(tab2, currentUrl);
@@ -114,6 +116,7 @@ test.only('AgreVerificationInNewContextWithURL', async()=>{
 
     const context2 = await browser.newContext();
     const tab3 = await context2.newPage();
+    AgreNarUatPage = new AGRE_NAR_UATPages(tab3);
     await AgreNarUatPage.goto(tab3, currentUrl);
 
     console.log("Expecting Verificaiton code to be visible on Screen");
