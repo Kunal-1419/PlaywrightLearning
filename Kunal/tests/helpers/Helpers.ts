@@ -27,7 +27,8 @@ export function generateRandomEmail (domain: string = '@mkcorp.com'){
 }
 
 export function generateRandomPhoneNumber (startDigits: string = '787'){
-  let number = Math.floor(Math.random()*10000000).toString();
+  let number = Math.floor(Math.random()*100000000).toString().substring(0,7);
   number = startDigits+number;
+  console.log(`Number generated in Library is : ${number}`);
   return Number(number);
 }
