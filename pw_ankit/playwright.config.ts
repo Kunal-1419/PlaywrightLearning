@@ -12,18 +12,29 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  // 1. Look for test files in the "tests" directory, relative to this configuration file.
   testDir: './tests',
-  /* Run tests in files in parallel */
+  // 2. Run all tests in parallel.
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: 0,
-  /* Opt out of parallel tests on CI. */
+  /* 3. Opt out of parallel tests on CI. */
   workers: 5,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+
+  // 4. Fail the build on CI if you accidentally left test.only in the source code.
+  forbidOnly: !!process.env.CI,
+
+  
+
+
+  // 5. Retry on CI only.
+  retries: process.env.CI ? 2 : 0,
+
+  /* 6. Reporter to use. See https://playwright.dev/docs/test-reporters */
+  reporter: [['json', { outputFile: 'results.json' }]],
+
+   // 7.
+  timeout:120_000,
+
+  /* 8. Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     
     launchOptions: {
