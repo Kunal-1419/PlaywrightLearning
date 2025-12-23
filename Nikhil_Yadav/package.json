@@ -13,6 +13,6 @@
     "@types/node": "^24.10.1"
   },
   "dependencies": {
-    "pw_ca_playwright_utils": "^2.1.0"
+    "pw_ca_playwright_utils": "^2.2.0"
   }
 }
