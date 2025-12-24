@@ -12,6 +12,11 @@ const loginData = {
   invalidUser: {
     username: 'wrongUser',
     password: 'wrongPass'
+  },
+  myAccountPage:{
+
+    imageUrl : 'tests/testdata/profile.png'
+
   }
 };
 
