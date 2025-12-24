@@ -34,11 +34,26 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
+  //   {
+  //     name: 'chromium',
+  //     use: { ...devices['Desktop Chrome'] },
+  //     viewport: null,
+  //     deviceScaleFactor: undefined,
+  //      launchOptions: {
+  //         args: ['--start-maximized'],
+  //       },
 
+  //   },
+{
+  name: 'chromium',
+  use: {
+    browserName: 'chromium',
+    viewport: null,
+    launchOptions: {
+      args: ['--start-maximized'],
+    },
+  },
+},
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
