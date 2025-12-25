@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { DateUtils, DataGenerator, SoftAssert } from 'pw_ca_playwright_utils'
 
 test('JFrog', async ({ page }) => {
-    const dateUtils = new DateUtils()
     await page.goto('https://testautomationpractice.blogspot.com/')
     await page.locator('#name').fill(DataGenerator.randomString(6))
     await page.locator('#email').fill(DataGenerator.randomFirstName() + DataGenerator.randomInt(3, 4) + '@gmail.com')
