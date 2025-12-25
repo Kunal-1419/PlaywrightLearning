@@ -29,8 +29,6 @@ test('Home page', async ({ page }) => {
 
   await page.click("//a[contains(text(),'Listenbestellschein')]")
 
-  await page.pause();
-
 
   // await page.waitForTimeout(40000);
   // await page.waitForSelector('//span[@class="expand-label"]',{timeout : 20000});
@@ -123,6 +121,8 @@ test('Home page', async ({ page }) => {
   await page.locator("//a[@class='btn-add-new']").click();
   const NewAddressForm = await page.locator(".modal-content.new-address-form");
   await expect(NewAddressForm).toBeVisible();
+
+
 
 
 })

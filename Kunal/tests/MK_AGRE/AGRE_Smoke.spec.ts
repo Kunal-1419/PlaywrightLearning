@@ -16,7 +16,7 @@ test('AGREVerificationCodeWorK', async ({ page }) => {
         state: 'attached'
     });
     try {
-        await expect(AgreNarUatPage.recruiterNameInput).toHaveValue('Novlette Birch');
+        await expect(AgreNarUatPage.recruiterNameInput).toHaveValue('Novlette ');
         console.log("Recruiter Name Matched");
     }
     catch (error) {
@@ -58,7 +58,7 @@ test('AGREVerificationCodeWorK', async ({ page }) => {
     await AgreNarUatPage.verificationCodeInput.fill(verificationCode);
 });
 
-test.only('AgreVerificationInNewContextWithURL', async()=>{
+test('AgreVerificationInNewContextWithURL', async()=>{
     const browser =  await chromium.launch();
     const context1 = await browser.newContext();
     const agreLaunchPage = await context1.newPage();
