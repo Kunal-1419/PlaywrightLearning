@@ -14,6 +14,7 @@ test('verify the url of Page', async ({ page }) => {
  
  
   // create account form locating using input tag and name attribute
+  
  
   await page.locator('input[name="dwfrm_profile_customer_firstname"]').fill('Nidhi');
   await page.locator('input[name="dwfrm_profile_customer_lastname"]').fill('Dang');
