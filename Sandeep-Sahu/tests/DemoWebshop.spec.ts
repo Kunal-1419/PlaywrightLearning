@@ -32,8 +32,8 @@ await page.locator('#register-button').click();
 await page.waitForSelector(`//a[contains(text(),'${RandomEmail}')]`)
 await page.locator('.ico-logout').click();
 await page.locator('.ico-login').click();
-await page.getByRole('textbox',{name : 'Email:'}).type(RandomEmail,{delay : 150})
-await page.getByRole('textbox',{name : 'Password:'}).type('123456',{delay : 150})
+await page.getByRole('textbox',{name : 'Email:'}).type(RandomEmail,{delay : 450})
+await page.getByRole('textbox',{name : 'Password:'}).type('123456',{delay : 450})
 await page.locator('.button-1.login-button').click();
 await page.waitForTimeout(6000);
 })
