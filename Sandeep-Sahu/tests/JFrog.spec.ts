@@ -17,7 +17,7 @@ test('JFrog', async ({ page }) => {
     // await page.waitForTimeout(5000);
     await page.locator('#country').selectOption({ label: 'India' })
 
-    const date = DateUtils.today();
+    const date = DateUtils.today(); // 12-12-2025
     const arr = date.split('-')  // one array
 
     const yy = arr[0]
