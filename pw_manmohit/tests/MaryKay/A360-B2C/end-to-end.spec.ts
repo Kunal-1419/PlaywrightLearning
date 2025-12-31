@@ -20,5 +20,9 @@ test("End to End process in B2C", async({page})=>{
     await test.step("click on login button", async()=>{
         await loginPage.loginButton.click();
     })
+    await test.step("click on shop my site pop up",async()=>{
+        await expect(homePage.shopMySite).toBeVisible();
+        await homePage.shopMySite.click();
+    })
 
 });
