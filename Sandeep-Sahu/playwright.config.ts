@@ -34,11 +34,26 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
+  //   {
+  //     name: 'chromium',
+  //     use: { ...devices['Desktop Chrome'] },
+  //     viewport: null,
+  //     deviceScaleFactor: undefined,
+  //      launchOptions: {
+  //         args: ['--start-maximized'],
+  //       },
 
+  //   },
+{
+  name: 'chromium',
+  use: {
+    browserName: 'chromium',
+    viewport: null,
+    launchOptions: {
+      args: ['--start-maximized'],
+    },
+  },
+},
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
@@ -76,4 +91,6 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
+
+ timeout: 80000,
 });

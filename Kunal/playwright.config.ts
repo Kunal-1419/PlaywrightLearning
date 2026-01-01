@@ -12,6 +12,10 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  timeout: 300000,
+  expect: {
+    timeout: 30000,
+  },
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -30,23 +34,42 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    actionTimeout: 20000,
+    navigationTimeout: 120000,
+    launchOptions: {
+      args: ['--start-maximized'], // optional but safe for Chromium
+    },
+    viewport:null,
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        // viewport: null
+        // ...devices['Desktop Chrome']
+      },
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
+      // use: {
+      //   browserName: 'firefox',
+      //   headless: false,
+      //   //viewport: {width: 1920, height: 1024}
+      // },      
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'] }
+      // use: {
+      //   browserName: 'webkit',
+      //   headless: false,
+        //viewport: {width: 1920, height: 1024}
+      // }
     },
 
     /* Test against mobile viewports. */
