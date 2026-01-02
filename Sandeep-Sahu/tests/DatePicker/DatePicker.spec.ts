@@ -3,9 +3,9 @@ import { test } from '@playwright/test';
 test('Date Picker', async ({ page }) => {
   await page.goto('https://testautomationpractice.blogspot.com/');
 
-  const targetYear = 2021;
-  const targetMonth = "December";
-  const targetDay = 21;
+  const targetYear = 2002;
+  const targetMonth = "May";
+  const targetDay = 9;
 ;
 
 const months = [
