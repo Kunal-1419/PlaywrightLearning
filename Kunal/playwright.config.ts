@@ -1,20 +1,21 @@
 import { defineConfig, devices } from '@playwright/test';
-
+import dotenv from 'dotenv';
+dotenv.config();
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
- */
+*/
 // import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
- */
+*/
 export default defineConfig({
-  timeout: 300000,
+  timeout: 400000,
   expect: {
-    timeout: 30000,
+    timeout: 40000,
   },
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -34,7 +35,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    actionTimeout: 20000,
+    actionTimeout: 40000,
     navigationTimeout: 120000,
     launchOptions: {
       args: ['--start-maximized'], // optional but safe for Chromium

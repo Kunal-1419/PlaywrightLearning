@@ -8,10 +8,12 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@playwright/test": "^1.56.1",
-    "@types/node": "^24.10.1"
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.4",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "pw_ca_playwright_utils": "^2.2.0"
   }
 }
