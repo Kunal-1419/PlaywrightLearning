@@ -64,19 +64,19 @@ test('Nested iframe', async ({ page }) => {
         }
     }
 
-    // await childFrame.locator("(//span[@class='vRMGwf oJeWuf'])[1]").click()
-    // const dropdown = await childFrame.$$("//span[@class='vRMGwf oJeWuf']")
-    // console.log(dropdown.length);
-    // for (let i of dropdown) {
-    //     const value = (await i.innerText()).trim();
-    //     console.log(value);
-    //     if (value.includes('Yes')) {
-    //         await page.waitForTimeout(2000);
-    //         await i.focus();
-    //         await i.click();
-    //         break;
-    //     }
-    // }  Ask from ankit Sir
+    await childFrame.locator("(//span[@class='vRMGwf oJeWuf'])[1]").click()
+    const dropdown = await childFrame.$$("//span[@class='vRMGwf oJeWuf']")
+    console.log(dropdown.length);
+    for (let i of dropdown) {
+        const value = (await i.innerText()).trim();
+        console.log(value);
+        if (value.includes('Yes')) {
+            await page.waitForTimeout(2000);
+            await i.focus();
+            await i.click();
+            break;
+        }
+    }  
     
     
 
