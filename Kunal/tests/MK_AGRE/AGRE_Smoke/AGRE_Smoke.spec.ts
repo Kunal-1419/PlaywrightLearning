@@ -1,8 +1,9 @@
 import { test, expect, chromium } from '@playwright/test';
-import { logAssertionErrorForMatch, generateRandomPhoneNumber } from '../helpers/Helpers';
-import { AGRE_NAR_UATPages } from '../helpers/AGRE-NAR-UATPages';
+import { logAssertionErrorForMatch, generateRandomPhoneNumber } from '../../helpers/Helpers';
+import { AGRE_NAR_UATPages } from '../../helpers/AGRE-NAR-UATPages';
 
 let ifMismatched = false;
+const errors = [];
 
 test('AGREVerificationCodeWorK', async ({ page }) => {
     
@@ -23,6 +24,7 @@ test('AGREVerificationCodeWorK', async ({ page }) => {
         logAssertionErrorForMatch(error);
         //throw(error);
         ifMismatched = true;
+        errors.push(error);
     }
 
     //test('temp0', async()=>{})

@@ -32,3 +32,27 @@ export function generateRandomPhoneNumber (startDigits: string = '787'){
   console.log(`Number generated in Library is : ${number}`);
   return Number(number);
 }
+
+export function nameLength(){
+  return Math.floor((Math.random()*4)+5);
+}
+
+export function generateRandomString(length: number){
+  const chars = 'abcdefghijklmnopqrstuvwxyz'
+  let result = '';
+  for(let i=0; i<length; i++){
+    result += chars.charAt(Math.floor(Math.random()*chars.length));
+  }
+  return result;
+}
+
+export function randomDOB(){
+  const start = new Date('1985-01-01').getTime();
+  const upto = new Date('2004-01-01').getTime();
+  let randomTime = start + (Math.floor(Math.random()*(upto-start)));
+  let randomDate = new Date(randomTime);
+  let day = randomDate.getDate();
+  let month = randomDate.getMonth();
+  let year = randomDate.getFullYear();
+  return `${month.toString().padStart(2,'0')}/${day.toString().padStart(2,'0')}/${year.toString()}`
+}

@@ -8,3 +8,4 @@ node_modules/
 /playwright/.auth/
 # Removing npmrc from version control
 .npmrc
+.env
