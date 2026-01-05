@@ -4,7 +4,7 @@ export class HomePage {
     readonly page: Page;
     readonly navLinkAccountSettings: Locator;
     readonly navLinkNewProducts: Locator;
-    readonly navLinkSkinCare: Locator;
+    readonly navProductsMenu: Locator;
     readonly navLinkMakeup: Locator;
     readonly navLinkBodySun: Locator;
     readonly navLinkFragrance: Locator;
@@ -12,6 +12,7 @@ export class HomePage {
     readonly navLinkGifts: Locator;
     readonly shopAllProducts: Locator;
     readonly continueToSite: Locator;
+    readonly shopMySite: Locator;
 
     constructor(page:Page){
         this.page = page;
@@ -23,9 +24,10 @@ export class HomePage {
         this.navLinkGifts = page.getByRole('link', { name: 'Gifts' });
         this.navLinkMakeup = page.getByRole('button', { name: 'Makeup' });
         this.navLinkMen = page.getByRole('button', { name: 'Men\'s' });
-        this.navLinkSkinCare = page.getByRole('button', { name: 'Skin Care' });
+        this.navProductsMenu = page.locator('(//ul[contains(@class,"navbar-nav")]/li)[2]');
         this.shopAllProducts = page.locator('(//li[contains(@class,"shop-all-cat-left")]//a[contains(@id,"skincare")])[1]');
         this.continueToSite = page.getByRole('button', { name: 'Continue To Site' });
+        this.shopMySite = page.getByRole('link', { name: 'Shop My Site' })
     }
 
     async goto(){
