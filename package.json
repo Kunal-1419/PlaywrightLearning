@@ -1,0 +1,23 @@
+{
+  "name": "pw_ca_automation",
+  "version": "1.0.0",
+  "description": "Repository for coordinating and sharing details about the team’s Playwright Learning Plan discussions and progress.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankitKumarCloudanalogy/pw_ca_automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ankitKumarCloudanalogy/pw_ca_automation/issues"
+  },
+  "homepage": "https://github.com/ankitKumarCloudanalogy/pw_ca_automation#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3"
+  }
+}
