@@ -1,5 +1,5 @@
 import { test, expect, chromium } from '@playwright/test';
-import { logAssertionErrorForMatch, generateRandomPhoneNumber, generateRandomString, nameLength, randomDOB } from '../../helpers/Helpers';
+import { logAssertionErrorForMatch, generateRandomPhoneNumber, generateRandomString, nameLength, randomDOB, generateRandomEmail } from '../../helpers/Helpers';
 import { AGRE_NAR_UATPages } from '../../helpers/AGRE-NAR-UATPages';
 
 let ifMismatched = false;
@@ -82,6 +82,48 @@ test.only('AGREVerificationCodeWorK', async ({ page }) => {
 
     console.log("Hitting Save and Continue Button");
     await AgreNarUatPage.saveAndContinueButton.click();
+
+    console.log("Filling Address Details");
+    await AgreNarUatPage.streetLine1Input.fill(process.env.STREET!);
+    await AgreNarUatPage.cityInput.fill(process.env.CITY!);
+    await AgreNarUatPage.stateInput.focus();
+    await page.keyboard.type(process.env.STATE!);
+    await AgreNarUatPage.selectStateOption(process.env.STATE!);
+    await AgreNarUatPage.zipCodeInput.fill(process.env.POSTALCODE!);
+    await AgreNarUatPage.saveAndContinueButton.click();
+    console.log("Addess details Saved for Stree, City, State and ZipCode, moving to Contact Details");
+
+    console.log("Filling Contact Details");
+    const randomEmail = generateRandomEmail();
+    console.log(`Randome Email Generated : ${randomEmail}`);
+    await AgreNarUatPage.emailInput.fill(randomEmail);
+    await AgreNarUatPage.confirmEmaillInput.fill(randomEmail);
+    console.log("Verifying Primary Contact Option is Mobile, not Home Phone");
+    const isMobileChecked = await AgreNarUatPage.primayMobileCheckbox.isChecked();
+    const isPhoneChecked = !(await AgreNarUatPage.primayMobileCheckbox.isChecked());
+    console.log(`Mobile is Checked as primary : ${isMobileChecked}`);
+    console.log(`Phone is Checked as primary : ${isPhoneChecked}`);
+    console.log("Verifying Mobile Number visible is same as we input wihle creaing Agrement");
+    const visiblePhone = await AgreNarUatPage.mobileConfirmationInput.inputValue();
+    if(randomNumber.toString() === visiblePhone.toString()){
+        console.log(`Agrement Started with number : ${randomNumber.toString()}`);
+        console.log(`Number visible on Screen : ${visiblePhone.toString()}`);
+    }
+    else {
+        console.log(`Agrement Started with number : ${randomNumber.toString()}`);
+        console.log(`Number visible on Screen : ${visiblePhone.toString()}`);
+        throw new Error("Phone number visilbe on screen is not what we entered while initializing agrement");
+    }
+    await AgreNarUatPage.saveAndContinueButton.click();
+
+    console.log("Moving forward to Additional Information")
+
+    // await page.waitForTimeout(20000);
+    console.log("Waiting for spinner to be hidden state");
+    await page.locator('.slds-spinner_container').waitFor({state: "hidden"});
+    console.log("Spinner is in hidden state now");
+
+    AgreNarUatPage.selectNoForIsFormerConsultantAndConfirm();
 
     await page.waitForTimeout(10000);
 });

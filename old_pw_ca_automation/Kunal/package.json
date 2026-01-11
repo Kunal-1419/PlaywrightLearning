@@ -13,7 +13,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "dotenv": "^17.2.3",
-    "pw_ca_playwright_utils": "^2.2.0"
+    "dotenv": "^17.2.3"
   }
 }
