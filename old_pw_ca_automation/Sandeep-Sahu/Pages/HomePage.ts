@@ -8,7 +8,8 @@ export class HomePage{
     constructor(page:any){
         this.page = page;
         this.NameLink=page.locator("//*[contains(text(),'sandeep@cloudanalogy.com')]");
-        this.allProduct = "(//*[@class='button-2 product-box-add-to-cart-button'])[2]";
+       this.allProduct = "(//*[@class='button-2 product-box-add-to-cart-button'])[2])";
+
 
     }
     async VerifyHomepage(){

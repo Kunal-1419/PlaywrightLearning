@@ -14,7 +14,7 @@ await page.waitForTimeout(6000);
 await page.waitForSelector("//a[contains(text(),'sandeep@cloudanalogy.com')]",{timeout : 5000})
 context.tracing.stop({path: 'trace.zip'})
 // * we can trace file setting trace : on in playwright config 
-// * we can create by using command npx playwright test --trace on
+// ! we can create by using command npx playwright test --trace on
 // * we can explicity use by context.tracing.start('screenshot,snapshots)
 // * we can stop by context.tracing.stop({path:'define.zip'})
 //* we can open this zip by npx playwright show-trace define.zip
