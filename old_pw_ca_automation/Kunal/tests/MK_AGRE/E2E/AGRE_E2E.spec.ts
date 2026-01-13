@@ -5,7 +5,7 @@ import { AGRE_NAR_UATPages } from '../../helpers/AGRE-NAR-UATPages';
 let ifMismatched = false;
 const errors = [];
 
-test.only('AGREVerificationCodeWorK', async ({ page }) => {
+test('AGREVerificationCodeWorK', async ({ page }) => {
     
     const AgreNarUatPage = new AGRE_NAR_UATPages(page);
     await AgreNarUatPage.goto(page, AgreNarUatPage.url);
