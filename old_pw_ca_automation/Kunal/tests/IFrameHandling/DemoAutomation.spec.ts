@@ -1,9 +1,9 @@
 import { Demo_AutomationPages } from "../helpers/Demo_AutomationPages";
-import {test, expect, chromium} from "@playwright/test"
+import {test, expect} from "@playwright/test"
 
-test.only('IFrame Handling', async ({page}) => {
+test('IFrame Handling', async ({page}) => {
     const demoAutomationPage = new Demo_AutomationPages(page);
-    await demoAutomationPage.goto(page, demoAutomationPage.url);
+    await demoAutomationPage.goto(page, demoAutomationPage.iFrameurl);
     await demoAutomationPage.singleIFrameButton.click();
     await expect(demoAutomationPage.singleIFrameHeading).toBeVisible();
     await demoAutomationPage.singleIFrameInput.fill("Single IFrame Example");
