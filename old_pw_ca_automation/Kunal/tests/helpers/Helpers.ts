@@ -1,3 +1,5 @@
+import path from "path";
+
 type PlaywrightError = {
   matcherResult?: {
     expected?: string;
@@ -55,4 +57,8 @@ export function randomDOB(){
   let month = randomDate.getMonth();
   let year = randomDate.getFullYear();
   return `${month.toString().padStart(2,'0')}/${day.toString().padStart(2,'0')}/${year.toString()}`
+}
+
+export function pathGeneratorForScreenshot(feature: string, tcName: string){
+  return path.resolve(__dirname, (`../../test-results/${tcName}/Screenshots/`+`${feature}`+`.png`))
 }
