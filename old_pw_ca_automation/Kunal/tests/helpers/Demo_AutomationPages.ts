@@ -1,4 +1,4 @@
-import { type Locator, type Page } from "@playwright/test";
+import { type FrameLocator, type Locator, type Page } from "@playwright/test";
 
 export class Demo_AutomationPages {
     readonly page: Page;
@@ -12,19 +12,27 @@ export class Demo_AutomationPages {
     readonly nestedIFrameSecondLevelInput: Locator;
     readonly fileInput: Locator;
     readonly fileInputUrl: string;
+    readonly singleframe: FrameLocator;
+    readonly MultipleFramesLevelOne: FrameLocator;
+    readonly MultipleFramesLevelTwo: FrameLocator;
+    readonly MultipleFrameContainer: Locator;
 
     constructor(page: Page){
         this.page = page;
+        this.singleframe = this.page.frameLocator('#singleframe');
         this.iFrameurl = 'https://demo.automationtesting.in/Frames.html';
         this.singleIFrameButton = this.page.getByRole("link", {name: 'Single Iframe'});
-        this.singleIFrameHeading = this.page.frameLocator('#singleframe').getByText('iFrame Demo');
-        this.singleIFrameInput =  this.page.frameLocator('#singleframe').getByRole('textbox');
+        this.singleIFrameHeading = this.singleframe.getByText('iFrame Demo');
+        this.singleIFrameInput =  this.singleframe.getByRole('textbox');
         this.nestedIFrameButton = this.page.getByRole('link', {name: 'Iframe with in an Iframe'});
-        this.nestedIFrameFistLevelHeading = this.page.frameLocator('[src="MultipleFrames.html"]').getByText('Nested iFrames');
-        this.nestedIFrameSecondLevelHeading = this.page.frameLocator('[src="MultipleFrames.html"]').frameLocator('[src="SingleFrame.html"]').getByText('iFrame Demo');
-        this.nestedIFrameSecondLevelInput = this.page.frameLocator('[src="MultipleFrames.html"]').frameLocator('[src="SingleFrame.html"]').getByRole('textbox');
+        this.MultipleFramesLevelOne = this.page.frameLocator('[src="MultipleFrames.html"]');
+        this.nestedIFrameFistLevelHeading = this.MultipleFramesLevelOne.getByText('Nested iFrames');
+        this.MultipleFramesLevelTwo = this.MultipleFramesLevelOne.frameLocator('[src="SingleFrame.html"]');
+        this.nestedIFrameSecondLevelHeading = this.MultipleFramesLevelTwo.getByText('iFrame Demo');
+        this.nestedIFrameSecondLevelInput = this.MultipleFramesLevelTwo.getByRole('textbox');
         this.fileInput = this.page.locator('input[type="file"]')
         this.fileInputUrl = 'https://demo.automationtesting.in/FileUpload.html';
+        this.MultipleFrameContainer = this.page.locator('div#Multiple');
     }
     async goto(page: Page, url: string){
         await page.goto(url, {waitUntil: 'domcontentloaded'});
