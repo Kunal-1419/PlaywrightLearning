@@ -16,6 +16,8 @@ export class AgreementsLoginPage {
 
   readonly continueButton: Locator;
 
+  readonly toastMessage: Locator;
+
   constructor(page: Page) {
     this.page = page;
     logger.debug("AgreementsLoginPage initialized");
@@ -39,6 +41,11 @@ export class AgreementsLoginPage {
 
     // Continue CTA
     this.continueButton = page.locator('button:has-text("Continue")');
+
+    //tost
+    this.toastMessage = page.locator(
+      '.MuiSnackbar-root, [role="alert"], .toast-message'
+    );
   }
 
   // ===== Actions/BEHAVIOR=====
@@ -226,5 +233,36 @@ export class AgreementsLoginPage {
       this.signUpByPhoneRadio.waitFor({ state: "visible" }),
       this.continueButton.waitFor({ state: "visible" }),
     ]);
+  }
+
+  /**
+   * Waits for toast message to appear
+   */
+  async waitForToast(timeout: number = 5000): Promise<void> {
+    logger.debug("Waiting for toast message to appear");
+    await this.toastMessage.waitFor({ state: "visible", timeout });
+  }
+  /**
+   * Returns the text of the toast message
+   */
+  async getToastText(): Promise<string> {
+    logger.debug("Fetching toast message text");
+    return (await this.toastMessage.textContent()) ?? "";
+  }
+  /**
+   * Verifies that the toast message contains expected text
+   */
+  async verifyToastMessage(expectedText: string): Promise<boolean> {
+    await this.waitForToast();
+    const actualText = (await this.getToastText()).trim();
+    const match = actualText.includes(expectedText);
+    if (match) {
+      logger.info(`Toast message verified: "${actualText}"`);
+    } else {
+      logger.error(
+        `Toast message mismatch. Expected to include: "${expectedText}", actual: "${actualText}"`
+      );
+    }
+    return match;
   }
 }
