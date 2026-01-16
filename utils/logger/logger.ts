@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import { LogLevel } from './logger.types.ts';
-import { ENV } from '../../config/env';
+import { ENV } from '../../utils/env/env.ts';
 
 class Logger {
 
