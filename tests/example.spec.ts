@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { logger } from '../utils/logger/logger';
 
 test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
-
+ logger.info(`Navigating to: https://playwright.dev/`);
+ logger.debug(`Navigating to: https://playwright.dev/`);
 
   await expect(page).toHaveTitle(/Playwright/);
 });
