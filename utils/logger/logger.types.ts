@@ -1,0 +1,1 @@
+export type LogLevel = 'INFO' | 'STEP' | 'WARN' | 'ERROR' | 'DEBUG';
