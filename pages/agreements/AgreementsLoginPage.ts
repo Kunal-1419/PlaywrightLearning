@@ -1,5 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { ENV } from '../../config/env';
+import { ENV } from '../../utils/env/env';
 
 export class AgreementsLoginPage {
   readonly page: Page;
