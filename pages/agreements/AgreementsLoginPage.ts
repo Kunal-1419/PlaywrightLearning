@@ -23,28 +23,26 @@ export class AgreementsLoginPage {
     logger.debug("AgreementsLoginPage initialized");
     // Signup method radios
     this.signUpByEmailRadio = page.locator(
-      'input[type="radio"][value="email"]'
+      "//div[contains(@class, 'automation-cmtAgreementSignUp-byEmail')]"
     );
     this.signUpByPhoneRadio = page.locator(
-      'input[type="radio"][value="phone"]'
+      "//div[contains(@class, 'automation-cmtAgreementSignUp-byPhone')]"
     );
     // Conditional inputs
-    this.emailAddressInput = page.locator('input[type="email"]');
-    this.mobileNumberInput = page.locator('input[type="tel"]');
+    this.emailAddressInput = page.locator("//input[contains(@class, 'automation-cmtAgreementSignUp-Email_em__c')]");
+    this.mobileNumberInput = page.locator("//lightning-input[contains(@class, 'automation-cmtAgreementSignUp-CMT_EnterNumber slds-form-element')]//input");
     // Policy acceptance
-    this.policySection = page.locator(
-      "text=CLICK HERE to accept the expiration and notifications policy"
-    );
+    this.policySection = page.locator("");
     this.acceptPolicyCheckbox = this.policySection.locator(
-      'input[type="checkbox"]'
+      "//lightning-input[contains(@class,'automation-cmtAgreementSignUp-CommunicationOptIn_cb__c')]//lightning-primitive-input-checkbox"
     );
 
     // Continue CTA
-    this.continueButton = page.locator('button:has-text("Continue")');
+    this.continueButton = page.locator('.automation-cmtAgreementSignUp-CMT_SignUp');
 
     //tost
     this.toastMessage = page.locator(
-      '.MuiSnackbar-root, [role="alert"], .toast-message'
+      '.toastMessage'
     );
   }
 
