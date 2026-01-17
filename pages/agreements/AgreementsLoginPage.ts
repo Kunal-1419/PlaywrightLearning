@@ -1,9 +1,8 @@
 import { Page, Locator } from "@playwright/test";
 import { logger } from "../../utils/logger/logger";
+import { BasePage } from "../BasePage";
 
-export class AgreementsLoginPage {
-  readonly page: Page;
-
+export class AgreementsLoginPage extends BasePage {
   // ===== Locators =====
   readonly signUpByEmailRadio: Locator;
   readonly signUpByPhoneRadio: Locator;
@@ -19,7 +18,7 @@ export class AgreementsLoginPage {
   readonly toastMessage: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page)
     logger.debug("AgreementsLoginPage initialized");
     // Signup method radios
     this.signUpByEmailRadio = page.locator(

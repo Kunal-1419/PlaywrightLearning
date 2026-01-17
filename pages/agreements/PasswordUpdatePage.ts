@@ -1,9 +1,8 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { logger } from "../../utils/logger/logger";
+import { BasePage } from "../BasePage";
 
-export class PasswordUpdatePage {
-  readonly page: Page;
-
+export class PasswordUpdatePage extends BasePage {
   // ===== Locators =====
   readonly verificationCodeText: Locator;
   readonly verificationCodeInput: Locator;
@@ -19,7 +18,7 @@ export class PasswordUpdatePage {
   readonly toastMessage: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     logger.debug("PasswordUpdatePage initialized");
     this.verificationCodeInput = page.locator(
       "//lightning-input[contains(@class,'automation-cmtIntouchResetPassword-verificationCode')]//input",
