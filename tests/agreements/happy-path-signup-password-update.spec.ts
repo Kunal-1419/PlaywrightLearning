@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { AgreementsLoginPage } from "../../pages/agreements/AgreementsLoginPage";
 import { PasswordUpdatePage } from "../../pages/agreements/PasswordUpdatePage";
 import { RandomUtils } from "../../utils/random/random.utils";
+import { ENV } from "../../utils/env/env";
 
 
 test.describe("Happy Path - Email Signup and Password Setup", () => {
@@ -15,9 +16,7 @@ test.describe("Happy Path - Email Signup and Password Setup", () => {
     // =====================
     // Step 1: Agreements Login Page
     // =====================
-    await agreementsLoginPage.goto(
-      "https://mknar--nar1uat.sandbox.my.site.com/us/s/agreements-login?language=en_US&country=us&consultantnumber=M74720",
-    );
+   await agreementsLoginPage.goto(`${ENV.agreementsLoginUrl}`);
 
     await agreementsLoginPage.waitForPageReady();
 
@@ -36,9 +35,10 @@ test.describe("Happy Path - Email Signup and Password Setup", () => {
     await agreementsLoginPage.clickContinue();
 
     // Verify success toast
-    await agreementsLoginPage.verifyToastMessage(
+    const signupToastVerified = await agreementsLoginPage.verifyToastMessage(
       "Your signup process is starting.  You are being redirected to the password setup page.",
     );
+    expect(signupToastVerified).toBeTruthy();
 
     // =====================
     // Step 2: Password Update Page
@@ -52,8 +52,9 @@ test.describe("Happy Path - Email Signup and Password Setup", () => {
     );
 
     // Verify success toast
-    await passwordUpdatePage.verifyToastMessage(
+    const passwordToastVerified = await passwordUpdatePage.verifyToastMessage(
       "Your Mary Kay password has been successfully saved.",
     );
+    expect(passwordToastVerified).toBeTruthy();
   });
 });
