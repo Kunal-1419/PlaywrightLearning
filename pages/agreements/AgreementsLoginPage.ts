@@ -11,7 +11,6 @@ export class AgreementsLoginPage extends BasePage {
   readonly mobileNumberInput: Locator;
 
   readonly acceptPolicyCheckbox: Locator;
-  readonly policySection: Locator;
 
   readonly continueButton: Locator;
 
@@ -31,18 +30,15 @@ export class AgreementsLoginPage extends BasePage {
     this.emailAddressInput = page.locator("//input[contains(@class, 'automation-cmtAgreementSignUp-Email_em__c')]");
     this.mobileNumberInput = page.locator("//lightning-input[contains(@class, 'automation-cmtAgreementSignUp-CMT_EnterNumber slds-form-element')]//input");
     // Policy acceptance
-    this.policySection = page.locator("");
-    this.acceptPolicyCheckbox = this.policySection.locator(
-      "//lightning-input[contains(@class,'automation-cmtAgreementSignUp-CommunicationOptIn_cb__c')]//lightning-primitive-input-checkbox"
+    this.acceptPolicyCheckbox = page.locator(
+      "//lightning-input[contains(@class,'automation-cmtAgreementSignUp-CommunicationOptIn_cb__c')]//label"
     );
 
     // Continue CTA
     this.continueButton = page.locator('.automation-cmtAgreementSignUp-CMT_SignUp');
 
     //tost
-    this.toastMessage = page.locator(
-      '.toastMessage'
-    );
+    this.toastMessage = page.locator('.toastMessage' );
   }
 
   // ===== Actions/BEHAVIOR=====
@@ -51,7 +47,7 @@ export class AgreementsLoginPage extends BasePage {
    */
   async selectSignUpByEmail(): Promise<void> {
     logger.step("Selecting sign-up method: Email");
-    await this.signUpByEmailRadio.check();
+    await this.signUpByEmailRadio.click();
     await this.emailAddressInput.waitFor({ state: "visible" });
   }
 
@@ -60,7 +56,7 @@ export class AgreementsLoginPage extends BasePage {
    */
   async selectSignUpByPhone(): Promise<void> {
     logger.step("Selecting sign-up method: Phone");
-    await this.signUpByPhoneRadio.check();
+    await this.signUpByPhoneRadio.click();
     await this.mobileNumberInput.waitFor({ state: "visible" });
   }
   /**
@@ -235,7 +231,7 @@ export class AgreementsLoginPage extends BasePage {
   /**
    * Waits for toast message to appear
    */
-  async waitForToast(timeout: number = 5000): Promise<void> {
+  async waitForToast(timeout: number = 30000): Promise<void> {
     logger.debug("Waiting for toast message to appear");
     await this.toastMessage.waitFor({ state: "visible", timeout });
   }

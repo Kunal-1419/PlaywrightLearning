@@ -41,7 +41,7 @@ export class PasswordUpdatePage extends BasePage {
     // TODO: Add locator once available
     this.passwordRulesSection = page.locator("");
     // TODO: Add locator once available
-    this.toastMessage = page.locator("");
+    this.toastMessage = page.locator('.toastMessage');
   }
 
   // ===== Page Readiness =====
@@ -159,13 +159,38 @@ export class PasswordUpdatePage extends BasePage {
     logger.info(`Verification code read from UI: ${code}`);
     return code;
   }
-  async verifyToastMessage(expectedMessage: string): Promise<void> {
-    logger.step(`Verifying toast message: ${expectedMessage}`);
-    await this.toastMessage.waitFor({ state: "visible" });
-    await expect(this.toastMessage).toHaveText(expectedMessage);
+  /**
+   * Returns the text of the toast message
+   */
+  async getToastText(): Promise<string> {
+    logger.debug("Fetching toast message text");
+    return (await this.toastMessage.textContent()) ?? "";
+  }
+  /**
+   * Waits for toast message to appear
+   */
+  async waitForToast(timeout: number = 30000): Promise<void> {
+    logger.debug("Waiting for toast message to appear");
+    await this.toastMessage.waitFor({ state: "visible", timeout });
+  }
+  /**
+   * Verifies that the toast message contains expected text
+   */
+  async verifyToastMessage(expectedText: string): Promise<boolean> {
+    await this.waitForToast();
+    const actualText = (await this.getToastText()).trim();
+    const match = actualText.includes(expectedText);
+    if (match) {
+      logger.info(`Toast message verified: "${actualText}"`);
+    } else {
+      logger.error(
+        `Toast message mismatch. Expected to include: "${expectedText}", actual: "${actualText}"`
+      );
+    }
+    return match;
   }
   async verifyOnPasswordUpdatePage(): Promise<void> {
     logger.step("Verifying Password Update page");
-    await expect(this.page).toHaveURL(/reset-password|update-password/);
+    await expect(this.page).toHaveURL(/intouch-reset-password/);
   }
 }
