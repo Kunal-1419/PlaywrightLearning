@@ -16,7 +16,7 @@ test.describe("Happy Path - Email Signup and Password Setup", () => {
     // =====================
     // Step 1: Agreements Login Page
     // =====================
-   await agreementsLoginPage.goto(`${ENV.agreementsLoginUrl}`);
+    await agreementsLoginPage.goto(`${ENV.agreementsLoginUrl}`);
 
     await agreementsLoginPage.waitForPageReady();
 
