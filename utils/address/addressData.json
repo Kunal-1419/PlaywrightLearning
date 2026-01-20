@@ -1,0 +1,16 @@
+{
+    "NAR": {
+        "US": {
+            "STREET": "EX-11, Calle Hermosillo",
+            "CITY":"Guaynabo",
+            "POSTALCODE":"00969",
+            "STATE":"Puerto Rico"
+        },
+        "CA": {
+            "STREET": "testStreet",
+            "CITY":"testCity",
+            "POSTALCODE":"testPostalCode",
+            "STATE":"testState"
+        }
+    }
+}

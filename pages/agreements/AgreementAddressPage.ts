@@ -1,7 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../BasePage";
 import { logger } from "../../utils/logger/logger";
-import { ENV } from "../../utils/env/env";
+import { regionWiseAddess } from "../../utils/address/regionWiseAddress";
 
 export class AgreementAddressPage extends BasePage{
 
@@ -37,21 +37,17 @@ export class AgreementAddressPage extends BasePage{
         ]);
     }
 
-    async insertStreet(value: string): Promise<void> {
-        await this.streetLine1Input.fill(ENV.streetLine1 ?? 'EX-11, Calle Hermosillo');
+    async fillCompleteAddressDetails(): Promise<void>{
+        const addressData = JSON.parse(regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US'));
+        await this.streetLine1Input.fill(addressData.NAR?.US?.STREET ?? 'EX-11, Calle Hermosillo');
+        await this.streetLine1Input.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
+        await this.streetLine1Input.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
+        await this.selectState(addressData.NAR?.US?.STATE ?? 'Puerto Rico');
     }
 
-    async insertCity(value: string): Promise<void>{
-        await this.cityInput.fill(ENV.city ?? 'Guaynabo');
-    }
-
-    async insertZipCode(value: string): Promise<void>{
-        await this.zipCodeInput.fill(ENV.zipCode ?? '00969');
-    }
-
-    async selectState(value: string): Promise<void>{
+    private async selectState(value: string): Promise<void>{
         await this.stateInput.focus();
-        await this.page.keyboard.type(ENV.state);
+        await this.page.keyboard.type(value);
          try 
         {
             const stateOption = this.page.getByText(`${value}`, {exact: true});
@@ -60,7 +56,7 @@ export class AgreementAddressPage extends BasePage{
         }
         catch(error)
         {
-            console.log('Invalid Value for State, setting default value to "Puerto Rico"');
+            logger.warn('Invalid Value for State, setting default value to "Puerto Rico"');
             await this.page.getByText(`Puerto Rico`, {exact: true}).waitFor({state: "visible"});
             await this.page.getByText(`Puerto Rico`, {exact: true}).click();
         }
