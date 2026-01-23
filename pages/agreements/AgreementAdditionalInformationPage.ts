@@ -39,11 +39,13 @@ export class AdditionalInformationPage extends BasePage {
         this.specificCategory = page.getByTitle("Black or African American");
         this.backBtn = page.locator("button.automation-cmtAgreementsAdditionalInformation-CMT_Back");
         this.saveAndContinueBtn = page.locator("button.automation-cmtAgreementsAdditionalInformation-CMT_Save_and_Continue");
+
+        logger.info("Additinal Information Object Initialised");
     }
 
     //Select No Radio Button for Former IBC Que
     async selectFormerIBCRadioBtnNo(): Promise<void> {
-        logger.info("Selected Former IBC to No");
+        logger.step("Selected Former IBC to No");
         await this.isFormerIBCRadioBtnNo.click();
     }
 
@@ -54,7 +56,7 @@ export class AdditionalInformationPage extends BasePage {
 
     //Select No Radio Button for Married To Current MK IBC
     async selectMarriedToCurrentMKIBCRadioBtnNo(): Promise<void> {
-        logger.info("Selected Married To Current MK IBC to No");
+        logger.step("Selected Married To Current MK IBC to No");
         await this.isMarriedToCurrentIBCNo.click();
     }
 
@@ -65,7 +67,7 @@ export class AdditionalInformationPage extends BasePage {
 
     //Select No Radio Btn for Relative MK Employee
     async selectedRelativeMKEmployeeRadioBtnNo(): Promise<void> {
-        logger.info("Selected Relative MK Employee to No");
+        logger.step("Selected Relative MK Employee to No");
         await this.isRelativeMKEmployeeNo.click();
     }
 
@@ -76,7 +78,7 @@ export class AdditionalInformationPage extends BasePage {
 
     //Click on Category Menu for Dropdown
     async clickCategoryMenuForDropdown(): Promise<void> {
-        logger.info("Click on Category Menu for Dropdown");
+        logger.step("Click on Category Menu for Dropdown");
         await this.category.click();
     }
 
@@ -87,13 +89,13 @@ export class AdditionalInformationPage extends BasePage {
 
     //Click any one category
     async clickOnSelectCategoryFromDropdown(): Promise<void> {
-        logger.info("Selecct Only one Category")
+        logger.step("Selecct Only one Category")
         await this.specificCategory.click();
     }
 
     //Select Submit Btn
     async clickSubmitBtn(): Promise<void> {
-        logger.info("Click Submit BUtton");
+        logger.step("Click Submit BUtton");
         await this.saveAndContinueBtn.click();
     }
 
