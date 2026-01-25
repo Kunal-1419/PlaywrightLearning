@@ -17,11 +17,15 @@ export class RandomUtils {
     return `user_${Date.now()}_${this.getRandomNumber(3)}@${domain}`;
   }
 
-  /** Alphanumeric string */
-  static getRandomString(length = 8): string {
-    return Math.random()
-      .toString(36)
-      .substring(2, 2 + length);
+  static getRandomString(length = 4): string {
+    const chars = "abcdefghijklmnopqrstuvwxyz";
+    let result = "";
+
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * chars.length);
+      result += chars[randomIndex];
+    }
+    return result;
   }
 
   /** Strong password (UI + API safe) */
@@ -47,7 +51,7 @@ export class RandomUtils {
   static getRandomDate(start: Date, end: Date): string {
     const date = new Date(
       start.getTime() +
-        Math.random() * (end.getTime() - start.getTime())
+      Math.random() * (end.getTime() - start.getTime())
     );
     return date.toISOString().split('T')[0];
   }
@@ -59,7 +63,7 @@ export class RandomUtils {
 
   /** Random name (useful for forms) */
   static getRandomName(prefix = 'Test'): string {
-    return `${prefix}_${this.getRandomString(6)}`;
+    return `${prefix}${this.getRandomString(4)}`;
   }
 
   /** Random OTP (numeric) */
