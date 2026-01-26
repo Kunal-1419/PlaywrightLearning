@@ -56,9 +56,9 @@ export class AgreementsPersonalInformationPage extends BasePage {
     }
 
     async fillCompletePersonalInformation(): Promise<void> {
-        const randomFirstName = `FN_${RandomUtils.getRandomName()}`;
-        const randomMiddleName = `MN_${RandomUtils.getRandomName()}`;
-        const randomLastName = `LN_${RandomUtils.getRandomName()}`;        
+        const randomFirstName = `FN${RandomUtils.getRandomName()}`;
+        const randomMiddleName = `MN${RandomUtils.getRandomName()}`;
+        const randomLastName = `LN${RandomUtils.getRandomName()}`;        
         await this.firstNameInput.fill(randomFirstName);
         logger.info(`Entered First name : ${randomFirstName}`);
         await this.middleNameInput.fill(randomMiddleName);
