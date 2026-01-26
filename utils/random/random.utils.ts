@@ -18,19 +18,26 @@ export class RandomUtils {
   }
 
   /** Alphanumeric string */
-  static getRandomString(length = 8): string {
-    return Math.random()
-      .toString(36)
-      .substring(2, 2 + length);
-  }
-
-  /** Strong password (UI + API safe) */
-  static getStrongPassword(length = 12): string {
+  static getRandomAlphanumericString(length = 8): string {
     const chars =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!';
     return Array.from({ length }, () =>
       chars.charAt(Math.floor(Math.random() * chars.length))
     ).join('');
+  }
+
+    /** Complete string */
+  static getRandomString(length = 8): string {
+    const chars =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    return Array.from({ length }, () =>
+      chars.charAt(Math.floor(Math.random() * chars.length))
+    ).join('');
+  }
+
+  /** Strong password (UI + API safe) */
+  static getStrongPassword(length = 12): string {
+    return this.getRandomAlphanumericString(length);
   }
 
   /** Random boolean */
