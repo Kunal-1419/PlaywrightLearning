@@ -59,7 +59,7 @@ export class RandomUtils {
 
   /** Random name (useful for forms) */
   static getRandomName(prefix = 'Test'): string {
-    return `${prefix}_${this.getRandomString(6)}`;
+    return `${prefix}${this.getRandomString(6)}`;
   }
 
   /** Random OTP (numeric) */
