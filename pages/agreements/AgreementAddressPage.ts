@@ -42,9 +42,9 @@ export class AgreementAddressPage extends BasePage{
         logger.info('Selected Address from Address Mapping Utility');
         await this.streetLine1Input.fill(addressData.NAR?.US?.STREET ?? 'EX-11, Calle Hermosillo');
         logger.info(`Entered Street : ${addressData.NAR?.US?.STREET}`);
-        await this.streetLine1Input.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
+        await this.cityInput.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
         logger.info(`Entered City : ${addressData.NAR?.US?.CITY}`);
-        await this.streetLine1Input.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
+        await this.zipCodeInput.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
         logger.info(`Entered ZipCode : ${addressData.NAR?.US?.POSTALCODE}`);
         await this.selectState(addressData.NAR?.US?.STATE ?? 'Puerto Rico');
         logger.info(`Selected State : ${addressData.NAR?.US?.STATE}`);
