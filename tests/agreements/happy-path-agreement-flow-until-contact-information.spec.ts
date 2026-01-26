@@ -63,7 +63,7 @@ test.describe("Agreement Flow - Until Contact Info", () => {
         await test.step("Enter IBC Contact Information", async () => {
             await contactInformationPage.waitForPageReady();
             // Enter Email
-            const email = RandomUtils.getRandomEmail();
+            const email = RandomUtils.getRandomEmail("yopmail.com");
             await contactInformationPage.clearEmail();
             await contactInformationPage.enterEmail(email);
             // Enter Confirm Email 
