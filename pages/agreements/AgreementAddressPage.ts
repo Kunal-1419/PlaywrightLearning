@@ -38,10 +38,10 @@ export class AgreementAddressPage extends BasePage{
     }
 
     async fillCompleteAddressDetails(): Promise<void>{
-        const addressData = JSON.parse(regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US'));
+        const addressData = regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US');
         await this.streetLine1Input.fill(addressData.NAR?.US?.STREET ?? 'EX-11, Calle Hermosillo');
-        await this.streetLine1Input.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
-        await this.streetLine1Input.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
+        await this.cityInput.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
+        await this.zipCodeInput.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
         await this.selectState(addressData.NAR?.US?.STATE ?? 'Puerto Rico');
     }
 
