@@ -17,8 +17,8 @@ export class RandomUtils {
     return `user_${Date.now()}_${this.getRandomNumber(3)}@${domain}`;
   }
 
-  /** Alphanumeric string */
-  static getRandomAlphanumericString(length = 8): string {
+  /**Getting Alphanumric string */
+  static getAlphanumericString(length = 8){
     const chars =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!';
     return Array.from({ length }, () =>
@@ -26,18 +26,16 @@ export class RandomUtils {
     ).join('');
   }
 
-    /** Complete string */
-  static getRandomString(length = 8): string {
-    const chars =
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-    return Array.from({ length }, () =>
-      chars.charAt(Math.floor(Math.random() * chars.length))
-    ).join('');
+  /**Getting pure string */
+  static getRandomString(length = 6): string {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    return Array.from({length}, ()=>
+      chars.charAt(Math.floor(Math.random() * chars.length))).join('');
   }
 
   /** Strong password (UI + API safe) */
   static getStrongPassword(length = 12): string {
-    return this.getRandomAlphanumericString(length);
+    return this.getAlphanumericString(length);
   }
 
   /** Random boolean */
@@ -65,8 +63,8 @@ export class RandomUtils {
   }
 
   /** Random name (useful for forms) */
-  static getRandomName(): string {
-    return `${this.getRandomString(6)}`;
+  static getRandomName(prefix = 'Test'): string {
+    return `${prefix}${this.getRandomString(4)}`;
   }
 
   /** Random OTP (numeric) */
