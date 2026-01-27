@@ -38,7 +38,7 @@ export class AgreementAddressPage extends BasePage{
     }
 
     async fillCompleteAddressDetails(): Promise<void>{
-        const addressData = JSON.parse(regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US'));
+        const addressData = regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US');
         logger.info('Selected Address from Address Mapping Utility');
         await this.streetLine1Input.fill(addressData.NAR?.US?.STREET ?? 'EX-11, Calle Hermosillo');
         logger.info(`Entered Street : ${addressData.NAR?.US?.STREET}`);

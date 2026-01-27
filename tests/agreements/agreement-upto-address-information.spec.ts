@@ -6,7 +6,7 @@ import { RandomUtils } from "../../utils/random/random.utils";
 import { AgreementsPersonalInformationPage } from "../../pages/agreements/AgreementPersonalInformationPage";
 import { AgreementAddressPage } from "../../pages/agreements/AgreementAddressPage";
 
-test.only('Agreement upto address page', async ({page}) => {
+test('Agreement upto address page', async ({page}) => {
     const agreementsLoginPage = new AgreementsLoginPage(page);
     const passwordUpdatePage = new PasswordUpdatePage(page);
     const personalInfoPage = new AgreementsPersonalInformationPage(page);
