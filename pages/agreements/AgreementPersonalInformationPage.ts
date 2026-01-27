@@ -56,19 +56,15 @@ export class AgreementsPersonalInformationPage extends BasePage {
     }
 
     async fillCompletePersonalInformation(): Promise<void> {
-        const randomFirstName = `FN${RandomUtils.getRandomName()}`;
-        const randomMiddleName = `MN${RandomUtils.getRandomName()}`;
-        const randomLastName = `LN${RandomUtils.getRandomName()}`;        
+        const randomFirstName = `${RandomUtils.getRandomName()}`;
+        const randomMiddleName = `${RandomUtils.getRandomName()}`;
+        const randomLastName = `${RandomUtils.getRandomName()}`;        
         await this.firstNameInput.fill(randomFirstName);
-        logger.info(`Entered First name : ${randomFirstName}`);
         await this.middleNameInput.fill(randomMiddleName);
-        logger.info(`Entered Middle name : ${randomMiddleName}`);
         await this.lastNameInput.fill(randomLastName);
-        logger.info(`Entered Last name : ${randomLastName}`);
         await this.selectGender("Female");
-        logger.info('Selected Gender : Female')
         await this.fillDateOfBirth("01/01/1995");
-        logger.info('Entered DOB : 01/01/1995')
+        
     }
 
     private async selectGender(value: string): Promise<void> {
@@ -91,6 +87,5 @@ export class AgreementsPersonalInformationPage extends BasePage {
 
     async savePersonalInfoAndContinue(): Promise<void> {
         await this.saveAndContinueButton.click();
-        logger.info('Saving Personal Informaiton and Continue...')
     }
 }
