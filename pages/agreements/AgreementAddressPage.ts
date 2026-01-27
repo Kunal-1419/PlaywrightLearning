@@ -38,11 +38,16 @@ export class AgreementAddressPage extends BasePage{
     }
 
     async fillCompleteAddressDetails(): Promise<void>{
-        const addressData = JSON.parse(regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US'));
+        const addressData = regionWiseAddess.getAddressForRgionAndMarket('NAR', 'US');
+        logger.info('Selected Address from Address Mapping Utility');
         await this.streetLine1Input.fill(addressData.NAR?.US?.STREET ?? 'EX-11, Calle Hermosillo');
-        await this.streetLine1Input.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
-        await this.streetLine1Input.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
+        logger.info(`Entered Street : ${addressData.NAR?.US?.STREET}`);
+        await this.cityInput.fill(addressData.NAR?.US?.CITY ?? 'Guaynabo');
+        logger.info(`Entered City : ${addressData.NAR?.US?.CITY}`);
+        await this.zipCodeInput.fill(addressData.NAR?.US?.POSTALCODE ?? '00969');
+        logger.info(`Entered ZipCode : ${addressData.NAR?.US?.POSTALCODE}`);
         await this.selectState(addressData.NAR?.US?.STATE ?? 'Puerto Rico');
+        logger.info(`Selected State : ${addressData.NAR?.US?.STATE}`);
     }
 
     private async selectState(value: string): Promise<void>{
@@ -64,6 +69,7 @@ export class AgreementAddressPage extends BasePage{
 
     async saveAddressAndContinue(): Promise<void>{
         await this.saveAndContinueButton.click();
+        logger.info('Saving Address Info and Continue...')
     }
 
 }
