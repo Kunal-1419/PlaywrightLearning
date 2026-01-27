@@ -17,24 +17,25 @@ export class RandomUtils {
     return `user_${Date.now()}_${this.getRandomNumber(3)}@${domain}`;
   }
 
-  static getRandomString(length = 4): string {
-    const chars = "abcdefghijklmnopqrstuvwxyz";
-    let result = "";
-
-    for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * chars.length);
-      result += chars[randomIndex];
-    }
-    return result;
-  }
-
-  /** Strong password (UI + API safe) */
-  static getStrongPassword(length = 12): string {
+  /**Getting Alphanumric string */
+  static getAlphanumericString(length = 8){
     const chars =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!';
     return Array.from({ length }, () =>
       chars.charAt(Math.floor(Math.random() * chars.length))
     ).join('');
+  }
+
+  /**Getting pure string */
+  static getRandomString(length = 6): string {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    return Array.from({length}, ()=>
+      chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+  }
+
+  /** Strong password (UI + API safe) */
+  static getStrongPassword(length = 12): string {
+    return this.getAlphanumericString(length);
   }
 
   /** Random boolean */
