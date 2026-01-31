@@ -161,6 +161,13 @@ export class AgreementReviewPage extends BasePage {
     }
 
     /**
+     * This method confirms if Select StartUp Options is Enabled or not
+     */
+    async isSelectStartUpButtonEnabled(){
+        await expect(this.selectStartupOptionsButton).toBeEnabled();
+    }
+
+    /**
      * This method returns Recruiter information
      * @returns recruiter details object
      */

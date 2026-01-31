@@ -24,12 +24,12 @@ export class AdditionalInformationPage extends BasePage {
     constructor(page: Page) {
         super(page);
         logger.debug("Additional Information Page initialised");
-        this.isFormerIBCRadioBtnYes = page.locator("//input[(@name='IsFormerMKConsultant_cb__c') and (@value='true')]");
-        this.isFormerIBCRadioBtnNo = page.locator("//input[(@name='IsFormerMKConsultant_cb__c') and (@value='false')]");
-        this.isMarriedToCurrentIBCYes = page.locator("//input[(@name='HasSpouseMKConsultant_cb__c') and (@value='true')]");
-        this.isMarriedToCurrentIBCNo = page.locator("//input[(@name='HasSpouseMKConsultant_cb__c') and (@value='false')]");
-        this.isRelativeMKEmployeeYes = page.locator("//input[(@name='HasRelativesWorkingAtMK_cb__c') and (@value='true')]");
-        this.isRelativeMKEmployeeNo = page.locator("//input[(@name='HasRelativesWorkingAtMK_cb__c') and (@value='false')]");
+        this.isFormerIBCRadioBtnYes = page.locator('(//div[@data-id="IsFormerMKConsultant_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isFormerIBCRadioBtnNo = page.locator('(//div[@data-id="IsFormerMKConsultant_cb__c"]//div//span[@part="indicator"])[2]');
+        this.isMarriedToCurrentIBCYes = page.locator('(//div[@data-id="HasSpouseMKConsultant_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isMarriedToCurrentIBCNo = page.locator('(//div[@data-id="HasSpouseMKConsultant_cb__c"]//div//span[@part="indicator"])[2]');
+        this.isRelativeMKEmployeeYes = page.locator('(//div[@data-id="HasRelativesWorkingAtMK_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isRelativeMKEmployeeNo = page.locator('(//div[@data-id="HasRelativesWorkingAtMK_cb__c"]//div//span[@part="indicator"])[2]');
         this.firstName = page.locator("//input[contains(@class, 'automation-cmtAgreementsAdditionalInformation-FormerFirstName_t__c')]");
         this.lastName = page.locator("//input[contains(@class, 'automation-cmtAgreementsAdditionalInformation-FormerLastName_t__c')]");
         this.formerConsultanrNumber = page.locator("//input[contains(@class, 'automation-cmtAgreementsAdditionalInformation-ConsultantNumber_t__c')]");
