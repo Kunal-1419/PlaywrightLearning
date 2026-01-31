@@ -18,6 +18,7 @@ export class AgreementsTermsPage extends BasePage {
   constructor(page: Page) {
     super(page);
     logger.debug("AgreementsTermsPage initialized");
+    logger.info("AgreementsTermsPage constructor initialized");
 
     // scroll container
     this.agreementContainer = page.locator("//div[contains(@class,'scrollAuthFormWithDesktop')]");
@@ -52,22 +53,45 @@ export class AgreementsTermsPage extends BasePage {
     });
   }
 
+  async acceptTermsAndConditions(): Promise<void> {
+  logger.step("Accepting Terms & Conditions");
+  await this.acceptTermsConditions.click();
+ }
+
+async acceptPrivacyPolicyAgreement(): Promise<void> {
+  logger.step("Accepting Privacy Policy");
+  await this.acceptPrivacyPolicy.click();
+ }
+
+async acceptTermsOfUseAgreement(): Promise<void> {
+  logger.step("Accepting Terms of Use");
+  await this.acceptTermsOfUse.click();
+ }
+
+async acceptReadTermsAgreement(): Promise<void> {
+  logger.step("Accepting Read Terms");
+  await this.acceptReadTerms.click();
+}
+
   //Accepts all checkboxes
-  async acceptAllAgreements(): Promise<void> {
-    logger.step("Accepting all agreement checkboxes");
+ async acceptAllAgreements(): Promise<void> {
 
-    await this.scrollAgreementToBottom();
+  logger.step("Accepting all agreement checkboxes");
 
-    await this.acceptTermsConditions.waitFor({ state: "visible" });
+  await this.scrollAgreementToBottom();
+  await this.acceptTermsConditions.waitFor({ state: "visible" });
+  await this.acceptTermsAndConditions();
+  await this.acceptPrivacyPolicyAgreement();
+  await this.acceptTermsOfUseAgreement();
+  await this.acceptReadTermsAgreement();
+}
 
-    await this.acceptTermsConditions.click();
-    await this.acceptPrivacyPolicy.click();
-    await this.acceptTermsOfUse.click();
-    await this.acceptReadTerms.click();
-  }
 
   //click save & Continue button
   async clickSaveAndContinue(): Promise<void> {
+
+    logger.step("Clicking Save and Continue button");
+
     await this.safeClick(
       this.saveAndContinueButton,
       "Save and Continue button"
@@ -76,6 +100,7 @@ export class AgreementsTermsPage extends BasePage {
 
  //Complete flow
   async acceptAgreementsAndContinue(): Promise<void> {
+
     logger.info("Accepting agreements and proceeding");
     await this.acceptAllAgreements();
     await this.clickSaveAndContinue();
