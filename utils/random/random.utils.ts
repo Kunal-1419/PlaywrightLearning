@@ -13,7 +13,7 @@ export class RandomUtils {
   }
 
   /** Unique email using timestamp (safe for re-runs) */
-  static getRandomEmail(domain = 'test.com'): string {
+  static getRandomEmail(domain = 'gmail.com'): string {
     return `user_${Date.now()}_${this.getRandomNumber(3)}@${domain}`;
   }
 
