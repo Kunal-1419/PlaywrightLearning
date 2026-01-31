@@ -21,11 +21,10 @@ export class AgreementsTermsPage extends BasePage {
 
     // scroll container
     this.agreementContainer = page.locator("//p[contains(text(),'This is the sole and only Agreement between the pa')]");
-    this.acceptTermsConditions = this.page.locator("//input[@id='checkbox-143']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
-    // this.acceptTermsConditions = this.page.locator("//label[@for='checkbox-142']//span[@class='slds-checkbox_faux']");
-    this.acceptPrivacyPolicy = this.page.locator("//input[@id='checkbox-130']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
-    this.acceptTermsOfUse = this.page.locator("//input[@id='checkbox-141']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
-    this.acceptReadTerms = this.page.locator("//input[@id='checkbox-125']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
+    this.acceptTermsConditions = this.page.locator("//lightning-input[contains(@class,'automation-cmtAuthorizationConsentForm-acceptCondition-checkbox-ATC_US')]//label");
+    this.acceptPrivacyPolicy = this.page.locator("//lightning-input[contains(@class,'automation-cmtAuthorizationConsentForm-acceptCondition-checkbox-CMB_US')]//label");
+    this.acceptTermsOfUse = this.page.locator("//lightning-input[contains(@class,'automation-cmtAuthorizationConsentForm-acceptCondition-checkbox-LoginFlow_AcceptTerms_Consultant_US')]//label");
+    this.acceptReadTerms = this.page.locator("//lightning-input[contains(@class,'automation-cmtAuthorizationConsentForm-acceptCondition-checkbox-SSN_US')]//label");
     this.saveAndContinueButton = this.page.getByText('Save and Continue', { exact: true });
   }
 
@@ -45,9 +44,9 @@ export class AgreementsTermsPage extends BasePage {
 
   }
 
-  async isAcceptTermsConditionsCheckboxEnabled(): Promise<boolean> {
-    return await this.acceptTermsConditions.isEnabled();
-
+  async isAcceptTermsConditionsCheckboxDisabled(): Promise<boolean> {
+     var locator = await this.page.locator("//lightning-input[contains(@class,'automation-cmtAuthorizationConsentForm-consentStatusCheckbox-ATC_US')]");
+     return (await locator.count()) > 0 && await locator.first().isVisible();
   }
 
   async acceptTermsAndConditions(): Promise<void> {

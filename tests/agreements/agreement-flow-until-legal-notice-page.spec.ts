@@ -9,122 +9,120 @@ import { AgreementsTermsPage } from "../../pages/agreements/AgreementLegalNotice
 import { ENV } from "../../utils/env/env";
 import { RandomUtils } from "../../utils/random/random.utils";
 
-import {test,expect} from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
-test.describe( "E2E Agreement Test flow upto Legal Notice Page", () =>{
+test.describe("E2E Agreement Test flow upto Legal Notice Page", () => {
+  test("test for Login Page", async ({ page }) => {
+    const loginPage = new AgreementsLoginPage(page);
+    const otpPage = new PasswordUpdatePage(page);
+    const personalInfo = new AgreementsPersonalInformationPage(page);
+    const address = new AgreementAddressPage(page);
+    const contactInfo = new ContactInformationPage(page);
+    const additionalInfo = new AdditionalInformationPage(page);
+    const termsOfUse = new AgreementsTermsPage(page);
 
-    test("test for Login Page", async({page})=>{
+    await loginPage.goto(`${ENV.agreementsLoginUrl}`);
 
-        const loginPage = new AgreementsLoginPage(page);
-        const otpPage = new PasswordUpdatePage(page);
-        const personalInfo = new AgreementsPersonalInformationPage(page);
-        const address = new AgreementAddressPage(page);
-        const contactInfo = new ContactInformationPage(page);
-        const additionalInfo = new AdditionalInformationPage(page);
-        const termsOfUse = new AgreementsTermsPage(page);
+    await loginPage.waitForPageReady();
 
-        await loginPage.goto(`${ENV.agreementsLoginUrl}`);
-  
-        await loginPage.waitForPageReady();
+    await test.step("Step 1 - Login using phone", async () => {
+      await loginPage.selectSignUpMethod("phone");
 
-        await test.step("Step 1 - Login using phone", async() => {
-            await loginPage.selectSignUpMethod("phone");
+      await loginPage.enterMobileNumber(await RandomUtils.getRandomMobile());
 
-            await loginPage.enterMobileNumber(
-                await RandomUtils.getRandomMobile(),
-            );
+      await loginPage.acceptPolicyAndContinue();
 
-            await loginPage.acceptPolicyAndContinue();
-            
-            const toastVerification = await loginPage.verifyToastMessage( "Your signup process is starting.", );
-            expect(toastVerification).toBeTruthy();
+      const toastVerification = await loginPage.verifyToastMessage(
+        "Your signup process is starting.",
+      );
+      expect(toastVerification).toBeTruthy();
 
-            await otpPage.waitForPageReady();
-        })
+      await otpPage.waitForPageReady();
+    });
 
-        await test.step("Step 2 – Enter Otp & Update password ", async () => {
-            
-            await otpPage.waitForPageReady();
+    await test.step("Step 2 – Enter Otp & Update password ", async () => {
+      await otpPage.waitForPageReady();
 
-            await otpPage.verifyOnPasswordUpdatePage();
-            await otpPage.completePasswordSetupUsingUICode("MKuat2015!");
+      await otpPage.verifyOnPasswordUpdatePage();
+      await otpPage.completePasswordSetupUsingUICode("MKuat2015!");
 
-             const toastVerification = await otpPage.verifyToastMessage("Your Mary Kay password has been successfully saved.");
-             expect(toastVerification).toBeTruthy();
-        })
+      const toastVerification = await otpPage.verifyToastMessage(
+        "Your Mary Kay password has been successfully saved.",
+      );
+      expect(toastVerification).toBeTruthy();
+    });
 
-        await test.step("step 3 Enter the personal Information", async () =>{
+    await test.step("step 3 Enter the personal Information", async () => {
+      await personalInfo.waitForPageReady();
+      await personalInfo.fillCompletePersonalInformation();
+      await personalInfo.savePersonalInfoAndContinue();
+    });
 
-            await personalInfo.waitForPageReady();
-            await personalInfo.fillCompletePersonalInformation();
-            await personalInfo.savePersonalInfoAndContinue();
-           
-        })
+    await test.step("step 4 Enter Valid Address", async () => {
+      await address.waitForPageReady();
+      await address.fillCompleteAddressDetails();
+      await address.saveAddressAndContinue();
+    });
 
-        await test.step("step 4 Enter Valid Address", async () =>{
-            await address.waitForPageReady();
-            await address.fillCompleteAddressDetails();
-            await address.saveAddressAndContinue();
-        })
+    await test.step("Step – Enter Contact Info", async () => {
+      await contactInfo.waitForPageReady();
+      const email = RandomUtils.getRandomEmail();
+      await contactInfo.enterEmailAndConfirmEmail(email);
 
-        await test.step("Step – Enter Contact Info", async () => {
+      const isEmailMatch = await contactInfo.areEmailFieldsMatching();
+      expect(isEmailMatch).toBeTruthy();
 
-            await contactInfo.waitForPageReady();
-            const email = RandomUtils.getRandomEmail();
-            await contactInfo.enterEmailAndConfirmEmail(email);
+      await contactInfo.acceptPolicy();
 
-            const isEmailMatch = await contactInfo.areEmailFieldsMatching();
-            expect(isEmailMatch).toBeTruthy();
+      const isSaveEnabled = await contactInfo.isSaveAndContinueEnabled();
+      expect(isSaveEnabled).toBeTruthy();
 
-            await contactInfo.acceptPolicy();
+      await contactInfo.clickSaveAndContinue();
+    });
 
-            const isSaveEnabled = await contactInfo.isSaveAndContinueEnabled();
-            expect(isSaveEnabled).toBeTruthy();
+    await test.step("Step 6: Fill Additional Info", async () => {
+      await additionalInfo.waitForPageReady();
 
-            await contactInfo.clickSaveAndContinue();
-        });
+      await additionalInfo.selectFormerIBCRadioBtnNo();
+      await expect(
+        await additionalInfo.isFormerIBCRadioBtnNoSelected(),
+      ).toBeTruthy();
 
-         await test.step("Step 6: Fill Additional Info", async () => {
+      await additionalInfo.selectMarriedToCurrentMKIBCRadioBtnNo();
+      await expect(
+        await additionalInfo.isMarriedToCurrentMKIBCNoSelected(),
+      ).toBeTruthy();
 
-            await additionalInfo.waitForPageReady();
+      await additionalInfo.selectedRelativeMKEmployeeRadioBtnNo();
+      await expect(
+        await additionalInfo.isRelativeMKEmployeeNoSelected(),
+      ).toBeTruthy();
 
-            await additionalInfo.selectFormerIBCRadioBtnNo();
-            await expect(await additionalInfo.isFormerIBCRadioBtnNoSelected()).toBeTruthy();
+      await additionalInfo.clickCategoryMenuForDropdown();
+      await expect(
+        await additionalInfo.isCategoryMenuForDropdownVisible(),
+      ).toBeTruthy();
 
-            await additionalInfo.selectMarriedToCurrentMKIBCRadioBtnNo();
-            await expect(await additionalInfo.isMarriedToCurrentMKIBCNoSelected()).toBeTruthy();
+      await additionalInfo.clickOnSelectCategoryFromDropdown();
 
-            await additionalInfo.selectedRelativeMKEmployeeRadioBtnNo();
-            await expect(await additionalInfo.isRelativeMKEmployeeNoSelected()).toBeTruthy();
+      await expect(await additionalInfo.isSaveBtnVisible()).toBeTruthy();
+      await additionalInfo.clickSubmitBtn();
+    });
 
-            await additionalInfo.clickCategoryMenuForDropdown();
-            await expect(await additionalInfo.isCategoryMenuForDropdownVisible()).toBeTruthy();
-
-            await additionalInfo.clickOnSelectCategoryFromDropdown();
-
-            await expect(await additionalInfo.isSaveBtnVisible()).toBeTruthy();
-            await additionalInfo.clickSubmitBtn();
-
-        });
-
-         await test.step("Step 7: Accept terms & conditions agreements", async () => {
-
-            
-            await termsOfUse.waitForPageReady();
-            // var ankit = await termsOfUse.isAcceptTermsConditionsCheckboxEnabled();
-            // await expect(termsOfUse.isAcceptTermsConditionsCheckboxEnabled()).toBeFalsy();
-
-            await termsOfUse.scrollAgreementToBottom();
-            // await expect(termsOfUse.isAcceptTermsConditionsCheckboxEnabled()).toBeTruthy();
-            // await expect(termsOfUse.acceptPrivacyPolicy).toBeVisible();
-            // await expect(termsOfUse.acceptTermsOfUse).toBeVisible();
-            // await expect(termsOfUse.acceptReadTerms).toBeVisible();
-
-            await termsOfUse.acceptAllAgreements();
-
-            await expect(termsOfUse.saveAndContinueButton).toBeEnabled();
-            await termsOfUse.clickSaveAndContinue();
-        });
-
-    })
-})
+    await test.step("Step 7: Accept terms & conditions agreements", async () => {
+      await termsOfUse.waitForPageReady();
+      await expect(
+        termsOfUse.isAcceptTermsConditionsCheckboxDisabled(),
+      ).toBeTruthy();
+      await termsOfUse.scrollAgreementToBottom();
+      // var isDisabled  = await termsOfUse.isAcceptTermsConditionsCheckboxDisabled();
+      // await expect(isDisabled).toBeFalsy();
+      await expect(termsOfUse.acceptPrivacyPolicy).toBeVisible();
+      await expect(termsOfUse.acceptTermsOfUse).toBeVisible();
+      await expect(termsOfUse.acceptReadTerms).toBeVisible();
+      await termsOfUse.acceptAllAgreements();
+      await expect(termsOfUse.saveAndContinueButton).toBeEnabled();
+      await termsOfUse.clickSaveAndContinue();
+    });
+  });
+});
