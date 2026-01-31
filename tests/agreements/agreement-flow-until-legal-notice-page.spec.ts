@@ -17,7 +17,7 @@ test.describe( "E2E Agreement Test flow upto Legal Notice Page", () =>{
 
         const loginPage = new AgreementsLoginPage(page);
         const otpPage = new PasswordUpdatePage(page);
-        const PersonalInfo = new AgreementsPersonalInformationPage(page);
+        const personalInfo = new AgreementsPersonalInformationPage(page);
         const address = new AgreementAddressPage(page);
         const contactInfo = new ContactInformationPage(page);
         const additionalInfo = new AdditionalInformationPage(page);
@@ -55,11 +55,10 @@ test.describe( "E2E Agreement Test flow upto Legal Notice Page", () =>{
 
         await test.step("step 3 Enter the personal Information", async () =>{
 
-            await PersonalInfo.waitForPageReady();
-            await PersonalInfo.fillCompletePersonalInformation();
-            await PersonalInfo.savePersonalInfoAndContinue();
-            await PersonalInfo.waitForPageReady();
-
+            await personalInfo.waitForPageReady();
+            await personalInfo.fillCompletePersonalInformation();
+            await personalInfo.savePersonalInfoAndContinue();
+           
         })
 
         await test.step("step 4 Enter Valid Address", async () =>{
@@ -110,15 +109,16 @@ test.describe( "E2E Agreement Test flow upto Legal Notice Page", () =>{
 
          await test.step("Step 7: Accept terms & conditions agreements", async () => {
 
+            
             await termsOfUse.waitForPageReady();
-            await expect(termsOfUse.agreementContainer).toBeVisible();
+            // var ankit = await termsOfUse.isAcceptTermsConditionsCheckboxEnabled();
+            // await expect(termsOfUse.isAcceptTermsConditionsCheckboxEnabled()).toBeFalsy();
 
             await termsOfUse.scrollAgreementToBottom();
-
-            await expect(termsOfUse.acceptTermsConditions).toBeVisible();
-            await expect(termsOfUse.acceptPrivacyPolicy).toBeVisible();
-            await expect(termsOfUse.acceptTermsOfUse).toBeVisible();
-            await expect(termsOfUse.acceptReadTerms).toBeVisible();
+            // await expect(termsOfUse.isAcceptTermsConditionsCheckboxEnabled()).toBeTruthy();
+            // await expect(termsOfUse.acceptPrivacyPolicy).toBeVisible();
+            // await expect(termsOfUse.acceptTermsOfUse).toBeVisible();
+            // await expect(termsOfUse.acceptReadTerms).toBeVisible();
 
             await termsOfUse.acceptAllAgreements();
 

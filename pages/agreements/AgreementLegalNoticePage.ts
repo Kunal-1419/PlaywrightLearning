@@ -1,13 +1,12 @@
 import { Page, Locator } from "@playwright/test";
 import { logger } from "../../utils/logger/logger";
 import { BasePage } from "../BasePage";
+import { promises } from "node:dns";
 
 export class AgreementsTermsPage extends BasePage {
 
   //Locators
   readonly agreementContainer: Locator;
-  readonly agreementScrollContainer: Locator;
-
   readonly acceptTermsConditions: Locator; // enabled only after scroll
   readonly acceptPrivacyPolicy: Locator;
   readonly acceptTermsOfUse: Locator;
@@ -21,17 +20,13 @@ export class AgreementsTermsPage extends BasePage {
     logger.info("AgreementsTermsPage constructor initialized");
 
     // scroll container
-    this.agreementContainer = page.locator("//div[contains(@class,'scrollAuthFormWithDesktop')]");
-
-    // scrollable content inside iframe
-    this.agreementScrollContainer = this.agreementContainer.locator("div[style*='overflow']");
-
-    this.acceptTermsConditions = this.agreementContainer.locator("//label[@for='checkbox-142']//span[@class='slds-checkbox_faux']");
-    this.acceptPrivacyPolicy = this.agreementContainer.locator("//label[@for='checkbox-124']//span[@class='slds-checkbox_faux']");
-    this.acceptTermsOfUse = this.agreementContainer.locator("//label[@for='checkbox-140']//span[@class='slds-checkbox_faux']");
-    this.acceptReadTerms = this.agreementContainer.locator("//label[@for='checkbox-135']//span[@class='slds-checkbox_faux']");
-
-    this.saveAndContinueButton = this.page.getByText('Save and Continue',{ exact: true });
+    this.agreementContainer = page.locator("//p[contains(text(),'This is the sole and only Agreement between the pa')]");
+    this.acceptTermsConditions = this.page.locator("//input[@id='checkbox-143']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
+    // this.acceptTermsConditions = this.page.locator("//label[@for='checkbox-142']//span[@class='slds-checkbox_faux']");
+    this.acceptPrivacyPolicy = this.page.locator("//input[@id='checkbox-130']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
+    this.acceptTermsOfUse = this.page.locator("//input[@id='checkbox-141']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
+    this.acceptReadTerms = this.page.locator("//input[@id='checkbox-125']//..//label[contains(@for,'checkbox-')]//span[@class='slds-checkbox_faux']");
+    this.saveAndContinueButton = this.page.getByText('Save and Continue', { exact: true });
   }
 
   //wait for page
@@ -44,48 +39,49 @@ export class AgreementsTermsPage extends BasePage {
     ]);
   }
 
-  //Behavior
   async scrollAgreementToBottom(): Promise<void> {
     logger.step("Scrolling agreement content to bottom");
+    await this.agreementContainer.scrollIntoViewIfNeeded();
 
-    await this.agreementScrollContainer.evaluate(el => {
-      el.scrollTop = el.scrollHeight;
-    });
+  }
+
+  async isAcceptTermsConditionsCheckboxEnabled(): Promise<boolean> {
+    return await this.acceptTermsConditions.isEnabled();
+
   }
 
   async acceptTermsAndConditions(): Promise<void> {
-  logger.step("Accepting Terms & Conditions");
-  await this.acceptTermsConditions.click();
- }
+    logger.step("Accepting Terms & Conditions");
+    await this.acceptTermsConditions.click();
+  }
 
-async acceptPrivacyPolicyAgreement(): Promise<void> {
-  logger.step("Accepting Privacy Policy");
-  await this.acceptPrivacyPolicy.click();
- }
+  async acceptPrivacyPolicyAgreement(): Promise<void> {
+    logger.step("Accepting Privacy Policy");
+    await this.acceptPrivacyPolicy.click();
+  }
 
-async acceptTermsOfUseAgreement(): Promise<void> {
-  logger.step("Accepting Terms of Use");
-  await this.acceptTermsOfUse.click();
- }
+  async acceptTermsOfUseAgreement(): Promise<void> {
+    logger.step("Accepting Terms of Use");
+    await this.acceptTermsOfUse.click();
+  }
 
-async acceptReadTermsAgreement(): Promise<void> {
-  logger.step("Accepting Read Terms");
-  await this.acceptReadTerms.click();
-}
+  async acceptReadTermsAgreement(): Promise<void> {
+    logger.step("Accepting Read Terms");
+    await this.acceptReadTerms.click();
+  }
 
   //Accepts all checkboxes
- async acceptAllAgreements(): Promise<void> {
+  async acceptAllAgreements(): Promise<void> {
 
-  logger.step("Accepting all agreement checkboxes");
+    logger.step("Accepting all agreement checkboxes");
 
-  await this.scrollAgreementToBottom();
-  await this.acceptTermsConditions.waitFor({ state: "visible" });
-  await this.acceptTermsAndConditions();
-  await this.acceptPrivacyPolicyAgreement();
-  await this.acceptTermsOfUseAgreement();
-  await this.acceptReadTermsAgreement();
-}
-
+    // await this.scrollAgreementToBottom();
+    // await this.acceptTermsConditions.waitFor({ state: "visible" });
+    await this.acceptTermsAndConditions();
+    await this.acceptPrivacyPolicyAgreement();
+    await this.acceptTermsOfUseAgreement();
+    await this.acceptReadTermsAgreement();
+  }
 
   //click save & Continue button
   async clickSaveAndContinue(): Promise<void> {
@@ -98,7 +94,7 @@ async acceptReadTermsAgreement(): Promise<void> {
     );
   }
 
- //Complete flow
+  //Complete flow
   async acceptAgreementsAndContinue(): Promise<void> {
 
     logger.info("Accepting agreements and proceeding");
