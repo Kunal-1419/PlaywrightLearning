@@ -1,6 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
-import { logAssertionErrorForMatch, generateRandomPhoneNumber } from '../../helpers/Helpers';
-import { AGRE_NAR_UATPages } from '../../helpers/AGRE-NAR-UATPages';
+import { logAssertionErrorForMatch, generateRandomPhoneNumber } from '../../../helpers/Helpers';
+import { AGRE_NAR_UATPages } from '../../../helpers/AGRE-NAR-UATPages';
 
 let ifMismatched = false;
 const errors = [];

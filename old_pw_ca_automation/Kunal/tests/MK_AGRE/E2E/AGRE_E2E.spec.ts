@@ -1,6 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
-import { logAssertionErrorForMatch, generateRandomPhoneNumber, generateRandomString, nameLength, randomDOB, generateRandomEmail } from '../../helpers/Helpers';
-import { AGRE_NAR_UATPages } from '../../helpers/AGRE-NAR-UATPages';
+import { logAssertionErrorForMatch, generateRandomPhoneNumber, generateRandomString, nameLength, randomDOB, generateRandomEmail } from '../../../helpers/Helpers';
+import { AGRE_NAR_UATPages } from '../../../helpers/AGRE-NAR-UATPages';
 
 let ifMismatched = false;
 const errors = [];
@@ -118,12 +118,17 @@ test('AGREVerificationCodeWorK', async ({ page }) => {
 
     console.log("Moving forward to Additional Information")
 
-    // await page.waitForTimeout(20000);
     console.log("Waiting for spinner to be hidden state");
     await page.locator('.slds-spinner_container').waitFor({state: "hidden"});
     console.log("Spinner is in hidden state now");
 
-    AgreNarUatPage.selectNoForIsFormerConsultantAndConfirm();
+    await AgreNarUatPage.IsFormerConsultantInputOptionNo.click();
+    console.log('Selected No for IsFormerConsultant__c');
+    await AgreNarUatPage.isMarriedToCurrentIBCNo.click();
+    console.log('Selected No for HasSpouseMKConsultant_cb__c');
+    await AgreNarUatPage.isRelativeMKEmployeeNo.click();
+    console.log('Selected No for HasRelativesWorkingAtMK_cb__c');
+    AgreNarUatPage.saveAndContinueButton.click();
 
     await page.waitForTimeout(10000);
 });
