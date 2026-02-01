@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 
 type PlaywrightError = {
@@ -60,5 +61,11 @@ export function randomDOB(){
 }
 
 export function pathGeneratorForScreenshot(feature: string, tcName: string){
-  return path.resolve(__dirname, (`../../test-results/${tcName}/Screenshots/`+`${feature}`+`.png`))
+  try {
+    fs.mkdirSync(`../test-logs/${tcName}/Screenshots`, {recursive: true})
+  }
+  catch{
+    console.log(`Error while creating directry for Screenshot`)
+  }
+  return path.resolve(__dirname, (`../test-logs/${tcName}/Screenshots/`+`${feature}`+`.png`))
 }

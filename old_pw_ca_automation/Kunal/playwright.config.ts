@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
+import path from 'path';
+
 dotenv.config();
 /**
  * Read environment variables from file.
@@ -12,6 +14,9 @@ dotenv.config();
 /**
  * See https://playwright.dev/docs/test-configuration.
 */
+const runId = process.env.BUILD_NUMBER || Date.now().toString();
+const reportPath = path.join(process.cwd(),'test-logs','playwright-report',runId);
+
 export default defineConfig({
   timeout: 400000,
   expect: {
@@ -27,7 +32,11 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter : [
+    ['html', {
+      outputFolder : `${reportPath}`
+    }]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */

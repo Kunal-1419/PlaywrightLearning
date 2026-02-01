@@ -1,7 +1,7 @@
 
 # Playwright
 node_modules/
-/test-results/
+/test-logs/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
