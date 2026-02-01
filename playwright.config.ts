@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-
+import { RUN_ID } from './utils/logger/run-id';
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -26,10 +26,13 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['./utils/reporters/per-test-reporter.ts'], //Custom Reports
+    ['html', { outputFolder: `playwright-report/html-${RUN_ID}`, open: 'never' }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    headless: true,
+    headless: false,
     viewport: null,
     launchOptions: {
       args: ['--start-maximized'], // Open browser maximized

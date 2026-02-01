@@ -1,0 +1,1 @@
+export const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-');
