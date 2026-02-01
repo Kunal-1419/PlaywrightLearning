@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test';
-import { Demo_AutomationPages } from '../helpers/Demo_AutomationPages';
+import { Demo_AutomationPages } from '../../helpers/Demo_AutomationPages';
 import path, { dirname } from 'path';
 
 test('Input file handling', async({page})=>{

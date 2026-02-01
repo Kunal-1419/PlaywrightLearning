@@ -26,7 +26,10 @@ export class AGRE_NAR_UATPages {
     readonly mobileConfirmationInput: Locator;
     readonly IsFormerConsultantInputOptionNo: Locator;
     readonly IsFormerConsultantInputOptionYes: Locator;
-
+    readonly isMarriedToCurrentIBCYes: Locator;
+    readonly isMarriedToCurrentIBCNo: Locator;
+    readonly isRelativeMKEmployeeYes: Locator;
+    readonly isRelativeMKEmployeeNo: Locator;
 
     constructor(page: Page){
         this.page = page;
@@ -51,12 +54,12 @@ export class AGRE_NAR_UATPages {
         this.primayMobileCheckbox = page.locator('//lightning-input[contains(@class,"automation-cmtAgreementsContactInformation-MobilePhone_ph__c-isPrimary")]//input');
         this.primayPhoneCheckbox = page.locator('//lightning-input[contains(@class,"automation-cmtAgreementsContactInformation-HomePhone_ph__c-isPrimary")]//input');
         this.mobileConfirmationInput = page.locator('//lightning-input[contains(@class,"automation-cmtAgreementsContactInformation-MobilePhone_ph__c")]//input[@type="tel"]');
-        // this.IsFormerConsultantInputOptionNo = page.locator('input[name="IsFormerMKConsultant_cb__c"][value="false"]');
-        // this.IsFormerConsultantInputOptionYes = page.locator('input[name="IsFormerMKConsultant_cb__c"][value="true"]');
-        this.IsFormerConsultantInputOptionNo = page.locator('//input[@name="IsFormerMKConsultant_cb__c" and @value="false"]');
-        this.IsFormerConsultantInputOptionYes = page.locator('//input[@name="IsFormerMKConsultant_cb__c" and @value="true"]');
-        // this.IsFormerConsultantInputOptionNo = page.getByRole('radio',{name: 'No'}).filter({has: page.locator('//input[@name="IsFormerMKConsultant_cb__c" and @value="true"]')});
-        this.IsFormerConsultantInputOptionNo = page.locator("//label[@for='radio-1-14']//span[@class='slds-radio_faux']");
+        this.IsFormerConsultantInputOptionNo = page.locator('(//div[@data-id="IsFormerMKConsultant_cb__c"]//div//span[@part="indicator"])[2]');
+        this.IsFormerConsultantInputOptionYes = page.locator('(//div[@data-id="IsFormerMKConsultant_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isMarriedToCurrentIBCYes = page.locator('(//div[@data-id="HasSpouseMKConsultant_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isMarriedToCurrentIBCNo = page.locator('(//div[@data-id="HasSpouseMKConsultant_cb__c"]//div//span[@part="indicator"])[2]');
+        this.isRelativeMKEmployeeYes = page.locator('(//div[@data-id="HasRelativesWorkingAtMK_cb__c"]//div//span[@part="indicator"])[1]');
+        this.isRelativeMKEmployeeNo = page.locator('(//div[@data-id="HasRelativesWorkingAtMK_cb__c"]//div//span[@part="indicator"])[2]');
     }
 
     async goto(page: Page, url: string){
@@ -84,13 +87,5 @@ export class AGRE_NAR_UATPages {
             await this.page.getByText(`Puerto Rico`, {exact: true}).waitFor({state: "visible"});
             await this.page.getByText(`Puerto Rico`, {exact: true}).click();
         }
-    }
-    async selectNoForIsFormerConsultantAndConfirm(){
-        
-        await this.IsFormerConsultantInputOptionNo.click();
-        let check = await this.IsFormerConsultantInputOptionNo.isChecked();
-        console.log(`Is option "No" checked for IsFormerConsultact : ${check}`)
-        check = !(await this.IsFormerConsultantInputOptionYes.isChecked());
-        console.log(`Is option "Yes" checked for IsFormerConsultact : ${check}`)
     }
 }
