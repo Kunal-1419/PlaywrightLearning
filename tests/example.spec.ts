@@ -8,7 +8,6 @@ test("has title", async ({ page }) => {
   logger.error(`Navigating to: https://playwright.dev/`);
   logger.debug(`Navigating to: https://playwright.dev/`);
   logger.warn(`Navigating to: https://playwright.dev/`);
-
   await expect(page).toHaveTitle(/Playwright/);
 });
 
