@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     # ✅ THIS LINE ENABLES ENVIRONMENT VARIABLES
-    environment: QA
+    environment: Configure QA
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
