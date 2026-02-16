@@ -17,11 +17,11 @@ test('Text Input Actions',async({page})=>{
     expect(maxLength).toBe('15');
 
 
-    await textBox.fill("John Canedy");
+    await textBox.fill("Mohit Gera");
 
     const enteredValue: string=await textBox.inputValue();
     console.log("Input Value of the FirstName :", enteredValue); // returns the input value of text box
-    expect(enteredValue).toBe("John Canedy");
+    expect(enteredValue).toBe("Mohit Gera");
 
     await page.waitForTimeout(3000);
 
@@ -30,14 +30,15 @@ test('Text Input Actions',async({page})=>{
 
 //Radio Buttons
 
-test.only('Radio Button Actions',async({page})=>{
+test('Radio Button Actions',async({page})=>{
 
     await page.goto("https://testautomationpractice.blogspot.com/");
 
-   const maleRadio:Locator=page.locator('#male');  // Male radio button
+    const maleRadio:Locator=page.locator('#male');  // Male radio button
 
     await expect(maleRadio).toBeVisible();
     await expect(maleRadio).toBeEnabled();
+
     expect(await maleRadio.isChecked()).toBe(false);
 
     await maleRadio.check(); // select radio button
@@ -77,7 +78,6 @@ test('CheckBox Actions',async({page})=>{
     
 // 4. Uncheck last 3 checkboxes and assert
 
-    
         for(const checkbox of checkboxes.slice(-3))
         {
             await checkbox.uncheck();

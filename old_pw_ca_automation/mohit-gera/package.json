@@ -10,9 +10,11 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.56.1",
-    "@types/node": "^24.10.1"
+    "@types/node": "^24.10.1",
+    "allure-playwright": "^3.4.5"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.3.0",
     "csv-parse": "^6.1.0",
     "pw_ca_playwright_utils": "^2.2.0",
     "xlsx": "^0.18.5"

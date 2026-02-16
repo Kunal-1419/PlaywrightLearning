@@ -6,7 +6,7 @@ test("Multi Select Drop down",async ({page})=>{
     await page.goto('https://testautomationpractice.blogspot.com/');
 
     //1) select option from the drop down ( 4 ways)
-    //await page.locator("#colors").selectOption(['Red','Blue','Green']);   // using visible text
+    await page.locator("#colors").selectOption(['Red','Blue','Green']);   // using visible text
     //await page.locator("#colors").selectOption(['red','green','white']);   // using value attribute
     //await page.locator("#colors").selectOption([ {label:'Red'}, {label:'Green'}, {label:'Yellow'} ]);   // using label
     //await page.locator("#colors").selectOption([ {index:0},{index:2},{index:4} ]);   // using index
