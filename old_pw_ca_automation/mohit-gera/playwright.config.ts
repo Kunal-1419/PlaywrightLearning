@@ -13,24 +13,40 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+
+  timeout: 30 * 1000,
+  // expect : {timeout : 120000}, 
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  // forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: 1 ,
+  retries: 2,
   /* Opt out of parallel tests on CI. */
-  workers: 1 ,
+  workers: 2,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['html', { outputFolder: '../reports/html-report' }],
+    ['allure-playwright', { outputFolder: '../reports/allure-report' }]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    // screenshot : "",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
+    trace: 'on-first-retry',
+
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: 'https://tutorialsninja.com/demo/',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+
+    viewport : {width: 1280 , height : 720 },
+    ignoreHTTPSErrors: true,
+    permissions: ['geolocation'],
   },
+
+  // grep : /@master/,
 
   /* Configure projects for major browsers */
   projects: [

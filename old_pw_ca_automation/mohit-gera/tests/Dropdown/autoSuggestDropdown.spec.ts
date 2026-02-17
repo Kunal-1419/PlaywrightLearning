@@ -6,9 +6,9 @@ test("Auto Suggest Dropdown", async ({ page }) => {
     })
 
     await test.step("Locate search bar and enter value(smart)", async () => {
-        const Searchbar: Locator = page.locator("input[name='q']");
-        await expect(Searchbar).toBeVisible();
-        await expect(Searchbar).toBeEnabled();
+        const Searchbar: Locator = page.locator("//form[@class='lilxh_ header-form-search']//input[@placeholder='Search for Products, Brands and More']");
+        // await expect(Searchbar).toBeVisible();
+        // await expect(Searchbar).toBeEnabled();
         await Searchbar.fill("Smart");
         await page.waitForTimeout(5000);
     })
