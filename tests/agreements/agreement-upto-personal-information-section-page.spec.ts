@@ -1,4 +1,5 @@
-import test, { expect } from "@playwright/test";
+import {test, expect} from "../../utils/fixture/networkCheckup";
+
 import { AgreementsLoginPage } from "../../pages/agreements/AgreementsLoginPage";
 import { PasswordUpdatePage } from "../../pages/agreements/PasswordUpdatePage";
 import { ENV } from "../../utils/env/env";

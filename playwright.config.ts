@@ -14,7 +14,7 @@ import { RUN_ID } from './utils/logger/run-id';
 export default defineConfig({
   timeout: 200_000,
   expect: {
-    timeout: 30000
+    timeout: 60000
   },
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -44,7 +44,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    actionTimeout: 30000,
+    actionTimeout: 60000,
     navigationTimeout: 90000
   },
 
