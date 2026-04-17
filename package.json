@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "Repository for coordinating and sharing details about the team’s Playwright Learning Plan discussions and progress.",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:smoke": "playwright test tests/smoke --project=chromium",
+    "test:smoke:failed": "playwright test tests/smoke --project=chromium --last-failed",
+    "test:sanity": "playwright test tests/sanity --project=chromium",
+    "test:sanity:failed": "playwright test tests/sanity --project=chromium --last-failed",
+    "test:regression": "playwright test tests/regression --project=chromium",
+    "test:regression:failed": "playwright test tests/regression --project=chromium --last-failed"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankitKumarCloudanalogy/pw_ca_automation.git"

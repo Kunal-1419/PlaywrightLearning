@@ -12,7 +12,7 @@ import { RandomUtils } from "../../utils/random/random.utils";
 import { test, expect } from "@playwright/test";
 
 test.describe("E2E Agreement Test flow upto Legal Notice Page", () => {
-  test("test for Login Page", async ({ page }) => {
+  test("test for Login Page" , { tag: '@sanity' }, async ({ page }) => {
     const loginPage = new AgreementsLoginPage(page);
     const otpPage = new PasswordUpdatePage(page);
     const personalInfo = new AgreementsPersonalInformationPage(page);
