@@ -1,10 +1,10 @@
 import {test} from '../../utils/fixture/agreement/UAT/NAR/agreTests.ts'
 
 
-import { AgreementsPersonalInformationPage } from "../../pages/agreements/AgreementPersonalInformationPage";
-import { AgreementAddressPage } from "../../pages/agreements/AgreementAddressPage";
+import { AgreementsPersonalInformationPage } from "../../pages/agreements/AgreementPersonalInformationPage.ts";
+import { AgreementAddressPage } from "../../pages/agreements/AgreementAddressPage.ts";
 
-test('Agreement upto address page', async ({page}) => {
+test('Agreement upto address page' , { tag: '@smoke' } , async ({page}) => {
     const personalInfoPage = new AgreementsPersonalInformationPage(page);
     const addressInfoPage = new AgreementAddressPage(page);
 

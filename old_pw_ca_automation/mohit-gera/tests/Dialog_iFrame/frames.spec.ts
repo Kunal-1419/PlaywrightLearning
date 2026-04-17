@@ -10,14 +10,14 @@ test("Handle iFrame", async ({ page }) => {
 
 
   // Using Page.frame 
-  // const frame_1 = page.frame({url: "https://ui.vision/demo/webtest/frames/frame_1.html" }) ;
-  // if(frame_1){
-  //     await frame_1.locator("input[name='mytext1']").fill("Mohit");
-  //     // await frame_1.fill("input[name='mytext1","Mohit");
-  // }
-  // else{
-  //     console.log("Frame does not exist");
-  // }
+  const frame_1 = page.frame({url: "https://ui.vision/demo/webtest/frames/frame_1.html" }) ;
+  if(frame_1){
+      await frame_1.locator("input[name='mytext1']").fill("Mohit");
+      // await frame_1.fill("input[name='mytext1","Mohit");
+  }
+  else{
+      console.log("Frame does not exist");
+  }
 
 
 
@@ -39,5 +39,5 @@ test.only("Child Iframe", async ({ page }) => {
     await radio.click();
     await expect(radio).toBeChecked();
   }
-
+  
 })
