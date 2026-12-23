@@ -37,7 +37,7 @@ test("Filter and compare rows" , async({page})=>{
     }
 )
 
-test.only("Search from table" , async({page})=>{
+test("Search from table" , async({page})=>{
 
     await page.goto("https://datatables.net/");
         let searchBox :Locator = page.locator('input#dt-search-0');

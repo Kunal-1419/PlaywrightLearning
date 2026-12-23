@@ -12,7 +12,7 @@ const logo = await page.locator('.nivo-main-image')
 await logo.screenshot({path : `ScreenShot/Homepage${timestamp}.png`})
 })
 
-test.only('Screenshot only on failure', async ({page})=> {
+test('Screenshot only on failure', async ({page})=> {
     await page.goto('https://demowebshop.tricentis.com/');
 
 await page.locator('.ico-login').click();

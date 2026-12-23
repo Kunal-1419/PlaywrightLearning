@@ -50,7 +50,7 @@ test("Confirmation Dialog",async ({page})=>{
 })
 
 
-test.only("Prompt Dialog",async ({page})=>{
+test("Prompt Dialog",async ({page})=>{
 
   await page.goto('https://testautomationpractice.blogspot.com/');
 

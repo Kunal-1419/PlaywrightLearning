@@ -4,7 +4,7 @@ import { pathGeneratorForScreenshot } from "../../helpers/Helpers";
 import path from "path";
 import { logger } from "../../helpers/Logger/logger";
 
-test.only('IFrame Handling', async ({page}, testInfo) => {
+test('IFrame Handling', async ({page}, testInfo) => {
     const log = new logger(testInfo.title);
     const demoAutomationPage = new Demo_AutomationPages(page);
     await demoAutomationPage.goto(page, demoAutomationPage.iFrameurl);

@@ -6,7 +6,7 @@ await page.locator('#singleFileInput').setInputFiles('tests/uploadFiles/pdf-test
 await page.locator("//button[contains(text(),'Upload Single File')]").click()
 await page.waitForTimeout(5000)
 })
-test.only('Multiple file', async ({page}) => {
+test('Multiple file', async ({page}) => {
 await page.goto('https://testautomationpractice.blogspot.com/')
   const input = page.locator('#multipleFilesInput');
 await input.setInputFiles(['tests/uploadFiles/pdf-test.pdf',

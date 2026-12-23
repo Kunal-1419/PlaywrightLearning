@@ -13,21 +13,21 @@ test3- regression */
     await expect(page).toHaveTitle(title);
 }) */
 
-    test.only('test1', {tag :'@sanity'}, async ({page}) => {
+    test('test1', {tag :'@sanity'}, async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/')
     const title = await page.title();
     await expect(page).toHaveTitle(title);
     console.log("I am sanity one")
 })
 
-   test.only('test2', {tag :'@regression'}, async ({page}) => {
+   test('test2', {tag :'@regression'}, async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/')
     const title = await page.title();
     await expect(page).toHaveTitle(title);
     console.log('I am regression one')
 })
 
-   test.only('test3', {tag :['@sanity', '@regression']}, async ({page}) => {
+   test('test3', {tag :['@sanity', '@regression']}, async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/')
     const title = await page.title();
     await expect(page).toHaveTitle(title);

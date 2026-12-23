@@ -29,7 +29,7 @@ test('Shadow dow', async () =>{
 })
 })
 
-test.only('Handle multiple pages/windows', async () => {
+test('Handle multiple pages/windows', async () => {
  const broswer = await chromium.launch();
  const context = await broswer.newContext();
  const page1 = await context.newPage()
